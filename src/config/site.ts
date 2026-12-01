@@ -201,8 +201,8 @@ export const site = {
   /** Separate site for weddings and local private events. */
   localEvents: {
     name: 'Denver Event DJ',
-    url: '', // paste the Denver Event DJ URL
-    blurb: 'Planning a wedding, corporate party or private event in the Denver area? Those are booked through Denver Event DJ.',
+    url: 'https://denvereventdj.com',
+    blurb: 'Planning a wedding, corporate party or private event in the Denver area? Book those through Denver Event DJ, my local events company.',
   },
 
   /**
@@ -212,7 +212,7 @@ export const site = {
    * local_events_click, outbound_click.
    */
   analytics: {
-    ga4Id: '', // 'G-XXXXXXXXXX'
+    ga4Id: '', // 'G-XXXXXXXXXX'. Use a NEW web stream for nosirrot, not Denver Event DJ's, so leads stay separate.
     googleAds: { id: '', leadLabel: '' }, // 'AW-XXXXXXXXX', conversion label
     metaPixelId: '',
     plausibleDomain: '', // 'your-domain.com' (cookieless alternative)

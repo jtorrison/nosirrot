@@ -5,8 +5,8 @@ import { site, has } from '../config/site';
 
 interface Props { title?: string; description?: string; noindex?: boolean; }
 const {
-  title = `${site.artist.name} | ${site.artist.role} | ${site.artist.base}`,
-  description = `Official press kit and booking for ${site.artist.name}, a ${site.artist.base}-based DJ and electronic music producer. Watch, listen and send a booking inquiry.`,
+  title = `${site.artist.name} | Denver DJ & Electronic Music Producer | Booking`,
+  description = `${site.artist.name} is a Denver DJ and producer playing clubs, festivals and brand events from Denver to Aspen and New York. Watch live sets, hear the music, and email ${site.contact.bookingEmail} to book.`,
   noindex = false,
 } = Astro.props;
 
@@ -23,8 +23,11 @@ const jsonLd = {
   '@type': 'MusicGroup',
   name: site.artist.name,
   url: site.domain,
-  genre: 'Electronic',
+  genre: ['Electronic', 'House', 'Dance'],
+  image: ogImage,
+  description,
   foundingLocation: { '@type': 'Place', name: site.artist.base },
+  email: site.contact.bookingEmail,
   sameAs,
 };
 ---
@@ -47,8 +50,18 @@ const jsonLd = {
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`${site.artist.name} logo over a live photo from New York`} />
+  <meta property="og:site_name" content={site.artist.name} />
+  <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="sitemap" href="/sitemap.xml" />
 
+  {has(site.logo.hero) && <link rel="preload" as="image" href={site.logo.hero} fetchpriority="high" />}
   {has(site.hero.posterMobile) && <link rel="preload" as="image" href={site.hero.posterMobile} media="(max-width: 767px)" fetchpriority="high" />}
   {has(site.hero.poster) && <link rel="preload" as="image" href={site.hero.poster} media="(min-width: 768px)" fetchpriority="high" />}
 

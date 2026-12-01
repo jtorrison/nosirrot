@@ -2,8 +2,8 @@
 /** BIG MIKE referral: one button that opens a booking email with the code in the subject. */
 import { site } from '../config/site';
 const { referral: r, contact: c, booking: b, artist } = site;
-const subject = `${b.subject} (${r.code} referral)`;
-const body = `Hi ${c.bookingName},\n\n${r.partner} sent me. I'd like to book ${artist.name} with the ${r.code} referral.\n\n${b.include.map((x) => `${x}: `).join('\n')}\n\nThanks,\n`;
+const subject = `${b.subject} (code ${r.code})`;
+const body = `Hi ${c.bookingName},\n\n${r.partner} sent me. Code: ${r.code}.\nI'd like to book ${artist.name}.\n\n${b.include.map((x) => `${x}: `).join('\n')}\n\nThanks,\n`;
 const mailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 ---
 <section id="bigmike" class="ref" aria-labelledby="ref-h">

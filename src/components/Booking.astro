@@ -1,10 +1,12 @@
 ---
 /** Email-first booking: no form. One clear address, a short checklist, a pre-filled draft. */
 import { site, has } from '../config/site';
-const { booking: b, contact: c, artist } = site;
+const { booking: b, contact: c, artist, referral: r } = site;
 const mgmt = c.management;
 const body = `Hi ${c.bookingName},\n\nI'd like to book ${artist.name}.\n\n${b.include.map((x) => `${x}: `).join('\n')}\n\nThanks,\n`;
 const mailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(b.subject)}&body=${encodeURIComponent(body)}`;
+const refBody = `Hi ${c.bookingName},\n\n${r.partner} sent me. Code: ${r.code}.\nI'd like to book ${artist.name}.\n\n${b.include.map((x) => `${x}: `).join('\n')}\n\nThanks,\n`;
+const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.subject} (code ${r.code})`)}&body=${encodeURIComponent(refBody)}`;
 ---
 <section id="book" class="section book">
   <div class="wrap grid">
@@ -25,6 +27,10 @@ const mailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(b.subject)
         </a>
         <button class="btn btn-ghost" type="button" data-copy={c.bookingEmail}>Copy email</button>
       </div>
+
+      <a class="refl" href={refMailto} data-track="referral_email_click" data-track-location="booking" data-lead data-referral={r.code}>
+        Sent by {r.partner}? <strong>Email with code {r.code}</strong> for {r.percent}% off →
+      </a>
 
       <p class="label inc">Helpful to include</p>
       <ul class="list">{b.include.map((x) => <li>{x}</li>)}</ul>
@@ -52,6 +58,9 @@ const mailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(b.subject)
   .actions { display: grid; gap: .6rem; }
   .actions .btn { white-space: nowrap; padding: 0 1.1rem; }
   @media (min-width: 520px) { .actions { grid-template-columns: 1.4fr 1fr; } }
+  .refl { display: block; margin-top: 1rem; padding: .85rem 1rem; border: 1px dashed rgba(255,90,31,.5); border-radius: var(--radius); text-decoration: none; font-size: .9375rem; color: var(--muted); transition: border-color .2s, color .2s; }
+  .refl strong { color: var(--accent); font-weight: 600; }
+  .refl:hover { border-style: solid; color: var(--text); }
   .inc { margin-top: 2rem; }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .list li { border: 1px solid var(--line); border-radius: 99px; padding: .4rem .85rem; font-size: .875rem; color: var(--muted); }

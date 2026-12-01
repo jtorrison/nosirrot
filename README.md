@@ -93,13 +93,22 @@ Events sent:
 | `local_events_click` | Click-through to Denver Event DJ |
 | `outbound_click` | Any other external link |
 
-In GA4, mark `generate_lead` as a key event.
+In GA4, create a **new web data stream** for the NOSIRROT domain (separate from Denver Event DJ's `G-QXX13HK13B`, so leads from the two sites don't mix), paste its ID into `analytics.ga4Id`, and mark `generate_lead` as a key event.
 
 You can tag any new link with `data-track="event_name"` and `data-track-foo="bar"`.
 
 If you use GA4 or Meta Pixel with visitors in regions that need consent, add a consent banner.
 
-## 6. Performance notes
+## 6. SEO
+
+- Title, description, canonical, Open Graph and Twitter tags are set in `src/layouts/Base.astro` from `site.ts`.
+- Share image: `public/og.jpg` (1200×630).
+- `sitemap.xml` and `robots.txt` are generated at build time from `site.domain`.
+- MusicGroup structured data (JSON-LD) lists your profiles so Google can connect them.
+- After launch: add the domain in Google Search Console and submit `/sitemap.xml`.
+- Lighthouse (mobile): Performance 96, Accessibility 100, Best Practices 100, SEO 100.
+
+## 6b. Performance notes
 
 - CSS is inlined, so there's no render-blocking stylesheet request.
 - The display font is subset to about 28 KB (Archivo, variable width and weight) and preloaded with a metric-matched fallback. Rebuild it with `python3 scripts/subset-font.py`.
@@ -114,11 +123,12 @@ All media came from `Desktop/Nosirrot Assets` and `Desktop/NOSIRROT/Nosirrot Art
 
 ## 8. Deploy
 
+- **GitHub Pages (free, same as Denver Event DJ):** push to a repo, then Settings → Pages → Source: GitHub Actions. `.github/workflows/deploy.yml` builds and publishes on every push to `main`. For a custom domain, add it under Settings → Pages and point DNS at GitHub.
 - **Netlify:** connect the repo. `netlify.toml` is already set up.
 - **Vercel / Cloudflare Pages:** build command `npm run build`, output folder `dist`. 
 
 Before launch:
-- Set `domain` in `site.ts` and `site` in `astro.config.mjs`.
+- Set `domain` in `site.ts` (the build config reads it from there).
 - The share image is `public/og.jpg` (NYC photo + logo).
 
 ## Structure
