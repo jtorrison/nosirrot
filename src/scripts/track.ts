@@ -14,20 +14,12 @@ declare global {
   }
 }
 
-const META_STANDARD: Record<string, string> = {
-  generate_lead: 'Lead',
-  book_cta_click: 'Contact',
-};
-
 export function track(event: string, params: Params = {}) {
   const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== ''));
   try {
     window.gtag?.('event', event, clean);
     window.plausible?.(event, { props: clean });
-    if (window.fbq) {
-      const std = META_STANDARD[event];
-      std ? window.fbq('track', std, clean) : window.fbq('trackCustom', event, clean);
-    }
+    window.fbq?.('trackCustom', event, clean); // custom events only: nothing is reported as a Meta 'Lead'
     // Keep a dataLayer entry too, for GTM users.
     (window.dataLayer = window.dataLayer || []).push({ event, ...clean });
   } catch {
@@ -35,9 +27,12 @@ export function track(event: string, params: Params = {}) {
   }
 }
 
-/** Booking email clicked: the primary conversion. */
-export function trackLead(params: Params) {
-  track('generate_lead', { ...params, currency: 'USD' });
+/**
+ * Primary conversion: a click on a booking email link (mailto).
+ * This measures intent to email, not a sent email or a confirmed booking.
+ */
+export function trackBookingEmailClick(params: Params) {
+  track('booking_email_click', params);
   const cfg = window.__NOS_CFG;
   if (cfg?.adsId && cfg.adsLeadLabel) {
     window.gtag?.('event', 'conversion', { send_to: `${cfg.adsId}/${cfg.adsLeadLabel}` });
@@ -49,6 +44,11 @@ export function bindDeclarativeTracking() {
   document.addEventListener(
     'click',
     (e) => {
+      const mail = (e.target as HTMLElement)?.closest<HTMLElement>('[data-booking-email]');
+      if (mail) {
+        trackBookingEmailClick({ location: mail.dataset.location || 'unknown', referral: mail.dataset.referral || 'none' });
+        return;
+      }
       const el = (e.target as HTMLElement)?.closest<HTMLElement>('[data-track], a[href^="http"]');
       if (!el) return;
       const name = el.dataset.track;

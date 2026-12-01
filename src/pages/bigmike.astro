@@ -9,7 +9,7 @@ const target = `/?utm_source=referral&utm_medium=partner&utm_campaign=bigmike#bi
   <meta charset="utf-8" />
   <meta name="robots" content="noindex" />
   <meta http-equiv="refresh" content={`0; url=${target}`} />
-  <link rel="canonical" href={site.domain} />
+  <link rel="canonical" href={`${site.domain}/`} />
   <title>{site.artist.name} | {site.referral.partner}</title>
   <script is:inline define:vars={{ target }}>location.replace(target);</script>
 </head>

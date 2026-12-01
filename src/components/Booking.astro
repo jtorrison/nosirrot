@@ -18,17 +18,17 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
 
     <div class="box">
       <p class="label">Email</p>
-      <a class="addr" href={mailto} data-track="booking_email_click" data-track-location="booking" data-lead>{c.bookingEmail}</a>
+      <a class="addr" href={mailto} data-booking-email data-location="booking_address">{c.bookingEmail}</a>
       <p class="who">{c.bookingName} · {c.bookingCompany}</p>
 
       <div class="actions">
-        <a class="btn btn-primary" href={mailto} data-track="booking_email_click" data-track-location="booking_button" data-lead>
+        <a class="btn btn-primary" href={mailto} data-booking-email data-location="booking_button">
           Email to book <span class="arrow" aria-hidden="true">→</span>
         </a>
         <button class="btn btn-ghost" type="button" data-copy={c.bookingEmail}>Copy email</button>
       </div>
 
-      <a class="refl" href={refMailto} data-track="referral_email_click" data-track-location="booking" data-lead data-referral={r.code}>
+      <a class="refl" href={refMailto} data-booking-email data-location="booking_referral" data-referral={r.code}>
         Sent by {r.partner}? <strong>Email with code {r.code}</strong> for {r.percent}% off →
       </a>
 
@@ -44,13 +44,13 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
 
 <style>
   .grid { display: grid; gap: 2.5rem; }
-  @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: end; } }
+  @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(3rem, 6vw, 6rem); align-items: end; } }
   .intro { max-width: 40ch; margin: 0; }
-  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.4rem, 4vw, 2.5rem); }
+  .box { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.4rem, 4vw, 2.5rem); }
   .label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .5rem; }
   .addr {
     display: block; font-family: var(--display); font-stretch: 108%; font-weight: 700;
-    font-size: clamp(1.3rem, 5.6vw, 2.1rem); line-height: 1.15; text-decoration: none; overflow-wrap: anywhere;
+    font-size: clamp(1.3rem, 5.6vw, 2.1rem); max-width: 100%; line-height: 1.15; text-decoration: none; overflow-wrap: anywhere;
     transition: color .2s;
   }
   .addr:hover { color: var(--accent); }
@@ -68,12 +68,8 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
 </style>
 
 <script>
-  import { track, trackLead } from '../scripts/track';
-
-  // A booking email click is the site's primary conversion.
-  document.querySelectorAll<HTMLAnchorElement>('[data-lead]').forEach((a) =>
-    a.addEventListener('click', () => trackLead({ method: 'email', referral: a.dataset.referral || 'none' }))
-  );
+  import { track } from '../scripts/track';
+  // Booking email clicks are tracked site-wide via [data-booking-email] (scripts/track.ts).
 
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) =>
     btn.addEventListener('click', async () => {

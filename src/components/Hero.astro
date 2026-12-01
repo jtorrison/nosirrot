@@ -26,7 +26,7 @@ const sources = JSON.stringify({ mobile: hero.mobile, desktop: hero.desktop });
   <div class="wrap content">
     <p class="kicker">{artist.role} · {artist.base}</p>
     {has(site.logo.hero)
-      ? <h1 class="logo"><img src={site.logo.hero} alt={artist.name} fetchpriority="high" /></h1>
+      ? <h1 class="logo"><img src={site.logo.hero} srcset={`/brand/logo-white-600.png 600w, ${site.logo.hero} 1600w`} sizes="(max-width: 767px) calc(100vw - 2.5rem), 820px" alt={artist.name} width="1600" height="180" fetchpriority="high" /></h1>
       : <h1 class="display wordmark">{artist.name}</h1>}
     <p class="tagline">{artist.tagline}</p>
     <div class="ctas">

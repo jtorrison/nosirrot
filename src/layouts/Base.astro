@@ -61,7 +61,7 @@ const jsonLd = {
   <meta name="twitter:image" content={ogImage} />
   <link rel="sitemap" href="/sitemap.xml" />
 
-  {has(site.logo.hero) && <link rel="preload" as="image" href={site.logo.hero} fetchpriority="high" />}
+  {has(site.logo.hero) && <link rel="preload" as="image" href={site.logo.hero} imagesrcset={`/brand/logo-white-600.png 600w, ${site.logo.hero} 1600w`} imagesizes="(max-width: 767px) calc(100vw - 2.5rem), 820px" fetchpriority="high" />}
   {has(site.hero.posterMobile) && <link rel="preload" as="image" href={site.hero.posterMobile} media="(max-width: 767px)" fetchpriority="high" />}
   {has(site.hero.poster) && <link rel="preload" as="image" href={site.hero.poster} media="(min-width: 768px)" fetchpriority="high" />}
 

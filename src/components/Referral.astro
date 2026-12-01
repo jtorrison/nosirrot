@@ -14,7 +14,7 @@ const mailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(subject)}&
       <p class="sub">Put <strong class="code">{r.code}</strong> in your booking email and get <strong>{r.percent}% off</strong>.</p>
       <p class="terms small">{r.terms}</p>
     </div>
-    <a href={mailto} class="btn btn-primary" data-track="referral_email_click" data-track-code={r.code} data-lead data-referral={r.code}>
+    <a href={mailto} class="btn btn-primary" data-booking-email data-location="referral_section" data-referral={r.code}>
       Book with {r.code} <span class="arrow" aria-hidden="true">→</span>
     </a>
   </div>

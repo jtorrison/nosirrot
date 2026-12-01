@@ -64,12 +64,12 @@ How video loading works:
 Booking is one email to `contact.bookingEmail` (currently jake@wdbrecords.com).
 - **Email to book** opens a draft with the subject and a short checklist already filled in (`booking.include`, `booking.subject`).
 - **Copy email** copies the address, for people whose email links don't open an app.
-- A click on either booking email link counts as the conversion (`generate_lead`).
+- A click on any booking email link is the conversion event `booking_email_click`. It measures a click on an email link, not a sent email or a confirmed booking.
 
 ## 4. BIG MIKE referral
 
 - **Share link:** `https://YOUR-DOMAIN.com/bigmike`. It opens the site at the BIG MIKE section, tagged `utm_campaign=bigmike`.
-- **Book with BIG MIKE** opens the booking email with "BIG MIKE referral" in the subject.
+- **Book with BIGMIKE** opens the booking email with "code BIGMIKE" in the subject and first line.
 - Terms are one line in `referral.terms`.
 
 ## 5. Analytics & conversion tracking
@@ -86,14 +86,13 @@ Events sent:
 | Event | When |
 |---|---|
 | `book_cta_click` | Any Book button (`location`: header / hero / sticky_mobile) |
-| **`generate_lead`** | **Booking email clicked**: primary conversion. Also fires the Google Ads conversion and Meta `Lead`. |
-| `booking_email_click`, `booking_email_copy` | Booking section detail |
-| `referral_email_click` | BIG MIKE button |
+| **`booking_email_click`** | **Click on a booking email link** (`location`, `referral` params). Conversion event; also fires the Google Ads conversion if configured. Meta gets it as a custom event, not `Lead`. |
+| `booking_email_copy` | Copy email button |
 | `video_play`, `music_click`, `music_play`, `social_click` | Engagement |
 | `local_events_click` | Click-through to Denver Event DJ |
 | `outbound_click` | Any other external link |
 
-In GA4, create a **new web data stream** for the NOSIRROT domain (separate from Denver Event DJ's `G-QXX13HK13B`, so leads from the two sites don't mix), paste its ID into `analytics.ga4Id`, and mark `generate_lead` as a key event.
+In GA4, create a **new web data stream** for the NOSIRROT domain (separate from Denver Event DJ's `G-QXX13HK13B`, so leads from the two sites don't mix), paste its ID into `analytics.ga4Id`, and mark `booking_email_click` as a key event (name it "Booking email click" in reports).
 
 You can tag any new link with `data-track="event_name"` and `data-track-foo="bar"`.
 
@@ -121,7 +120,11 @@ If you use GA4 or Meta Pixel with visitors in regions that need consent, add a c
 
 All media came from `Desktop/Nosirrot Assets` and `Desktop/NOSIRROT/Nosirrot Artist Images`. Originals stay there; `public/media/` holds web versions (720p video, WebP photos).
 
-## 8. Deploy
+## 8. Launch gate
+
+`astro.config.mjs` blocks the GitHub Actions build until: the domain is set, the booking email is confirmed (`bookingEmailConfirmed: true`), a GA4 ID is set, and `showPlaceholders` is false. Local builds only warn.
+
+## 9. Deploy
 
 - **GitHub Pages (free, same as Denver Event DJ):** push to a repo, then Settings → Pages → Source: GitHub Actions. `.github/workflows/deploy.yml` builds and publishes on every push to `main`. For a custom domain, add it under Settings → Pages and point DNS at GitHub.
 - **Netlify:** connect the repo. `netlify.toml` is already set up.

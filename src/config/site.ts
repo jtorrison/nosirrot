@@ -57,7 +57,14 @@ export const site = {
 
   contact: {
     /** Booking goes straight to email. No form. */
+    /**
+     * NOT CONFIRMED. Two candidates have come up: jake@wdbrecords.com and
+     * jake@dubdbmanagement.com. Set the right one, then flip
+     * bookingEmailConfirmed to true. The production build (GitHub Actions)
+     * refuses to deploy until this is confirmed.
+     */
     bookingEmail: 'jake@wdbrecords.com',
+    bookingEmailConfirmed: false,
     bookingName: 'Jake',
     bookingCompany: 'WDB Records / WDB Bookings',
     management: {
@@ -162,9 +169,9 @@ export const site = {
     ],
   },
 
-  /** From the artist's own link page (ffm.bio/nosi). Confirm the Instagram handle. */
+  /** Primary artist Instagram: @nosirrot. */
   socials: [
-    { label: 'Instagram', url: 'https://www.instagram.com/joshtorrison/' },
+    { label: 'Instagram', url: 'https://www.instagram.com/nosirrot/' },
     { label: 'SoundCloud', url: 'https://soundcloud.com/nosirrot' },
     { label: 'Spotify', url: 'https://open.spotify.com/artist/0yLWpIq0YZ3AjCQhjTNyEx' },
     { label: 'YouTube', url: 'https://www.youtube.com/channel/UC9x4VQFP5Neg6fkJf6-ipgQ' },
@@ -180,7 +187,7 @@ export const site = {
     context: 'We played together for a week in Ibiza.',
     quote: '', // paste Big Mike's exact line from the video
     video: '/media/bigmike.mp4',
-    poster: '/media/bigmike-poster.jpg',
+    poster: '/media/bigmike-poster.webp',
   },
 
   booking: {
@@ -190,7 +197,7 @@ export const site = {
   },
 
   referral: {
-    code: 'BIG MIKE',
+    code: 'BIGMIKE',
     partner: 'BIG MIKE',
     percent: 10,
     /** Shareable link that opens the booking email with the code in the subject: /bigmike */
@@ -206,10 +213,11 @@ export const site = {
   },
 
   /**
-   * ANALYTICS & CONVERSIONS: fill any that you use; empty = not loaded.
-   * Events sent: book_cta_click, video_play, music_click, social_click,
-   * referral_email_click, booking_email_copy, generate_lead (booking email click = conversion),
-   * local_events_click, outbound_click.
+   * ANALYTICS: fill any that you use; empty = not loaded.
+   * The conversion event is `booking_email_click`: someone clicked a booking
+   * email link. It is NOT a confirmed booking or a sent email.
+   * Other events: book_cta_click, booking_email_copy, video_play, music_click,
+   * music_play, social_click, local_events_click, outbound_click.
    */
   analytics: {
     ga4Id: '', // 'G-XXXXXXXXXX'. Use a NEW web stream for nosirrot, not Denver Event DJ's, so leads stay separate.
