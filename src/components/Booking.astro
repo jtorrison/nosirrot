@@ -1,0 +1,79 @@
+---
+/** Email-first booking: no form. One clear address, a short checklist, a pre-filled draft. */
+import { site, has } from '../config/site';
+const { booking: b, contact: c, artist } = site;
+const mgmt = c.management;
+const body = `Hi ${c.bookingName},\n\nI'd like to book ${artist.name}.\n\n${b.include.map((x) => `${x}: `).join('\n')}\n\nThanks,\n`;
+const mailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(b.subject)}&body=${encodeURIComponent(body)}`;
+---
+<section id="book" class="section book">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">Booking</p>
+      <h2 class="display h2">Book<br />{artist.name}</h2>
+      <p class="muted intro">Clubs, festivals, brand events and select private events. Send one email and we'll take it from there.</p>
+    </div>
+
+    <div class="box">
+      <p class="label">Email</p>
+      <a class="addr" href={mailto} data-track="booking_email_click" data-track-location="booking" data-lead>{c.bookingEmail}</a>
+      <p class="who">{c.bookingName} · {c.bookingCompany}</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href={mailto} data-track="booking_email_click" data-track-location="booking_button" data-lead>
+          Email to book <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <button class="btn btn-ghost" type="button" data-copy={c.bookingEmail}>Copy email</button>
+      </div>
+
+      <p class="label inc">Helpful to include</p>
+      <ul class="list">{b.include.map((x) => <li>{x}</li>)}</ul>
+
+      {(has(mgmt.name) || has(mgmt.email)) && (
+        <p class="mgmt small muted">Management: {mgmt.name} {has(mgmt.email) && <a href={`mailto:${mgmt.email}`}>{mgmt.email}</a>}</p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: end; } }
+  .intro { max-width: 40ch; margin: 0; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.4rem, 4vw, 2.5rem); }
+  .label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .5rem; }
+  .addr {
+    display: block; font-family: var(--display); font-stretch: 108%; font-weight: 700;
+    font-size: clamp(1.3rem, 5.6vw, 2.1rem); line-height: 1.15; text-decoration: none; overflow-wrap: anywhere;
+    transition: color .2s;
+  }
+  .addr:hover { color: var(--accent); }
+  .who { margin: .4rem 0 1.5rem; color: var(--muted); font-size: .9375rem; }
+  .actions { display: grid; gap: .6rem; }
+  .actions .btn { white-space: nowrap; padding: 0 1.1rem; }
+  @media (min-width: 520px) { .actions { grid-template-columns: 1.4fr 1fr; } }
+  .inc { margin-top: 2rem; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .list li { border: 1px solid var(--line); border-radius: 99px; padding: .4rem .85rem; font-size: .875rem; color: var(--muted); }
+  .mgmt { margin: 1.5rem 0 0; }
+</style>
+
+<script>
+  import { track, trackLead } from '../scripts/track';
+
+  // A booking email click is the site's primary conversion.
+  document.querySelectorAll<HTMLAnchorElement>('[data-lead]').forEach((a) =>
+    a.addEventListener('click', () => trackLead({ method: 'email', referral: a.dataset.referral || 'none' }))
+  );
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy!;
+      const label = btn.textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch { btn.textContent = text; }
+      track('booking_email_copy');
+      setTimeout(() => (btn.textContent = label), 1800);
+    })
+  );
+</script>

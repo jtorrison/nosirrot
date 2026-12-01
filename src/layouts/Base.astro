@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
+import { site, has } from '../config/site';
+
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const {
+  title = `${site.artist.name} | ${site.artist.role} | ${site.artist.base}`,
+  description = `Official press kit and booking for ${site.artist.name}, a ${site.artist.base}-based DJ and electronic music producer. Watch, listen and send a booking inquiry.`,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.domain).href;
+const ogImage = new URL('/og.jpg', site.domain).href;
+
+const sameAs = [
+  site.music.soundcloud, site.music.spotify, site.music.appleMusic, site.music.youtube,
+  ...site.socials.map((s) => s.url),
+].filter(has);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicGroup',
+  name: site.artist.name,
+  url: site.domain,
+  genre: 'Electronic',
+  foundingLocation: { '@type': 'Place', name: site.artist.base },
+  sameAs,
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#09090a" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href={has(site.logo.favicon) ? site.logo.favicon : "/favicon.svg"} />
+  <link rel="preload" href="/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  {has(site.hero.posterMobile) && <link rel="preload" as="image" href={site.hero.posterMobile} media="(max-width: 767px)" fetchpriority="high" />}
+  {has(site.hero.poster) && <link rel="preload" as="image" href={site.hero.poster} media="(min-width: 768px)" fetchpriority="high" />}
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Analytics />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <slot />
+  <script>
+    import { bindDeclarativeTracking } from '../scripts/track';
+    bindDeclarativeTracking();
+  </script>
+</body>
+</html>

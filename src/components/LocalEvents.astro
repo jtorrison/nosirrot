@@ -1,0 +1,32 @@
+---
+import { site, has, ph } from '../config/site';
+const l = site.localEvents;
+const show = has(l.url) || ph;
+---
+{show && (
+<aside class="local" aria-label="Weddings and local events">
+  <div class="wrap inner">
+    <div>
+      <p class="label">Weddings &amp; local events</p>
+      <p class="txt">{l.blurb}</p>
+    </div>
+    {has(l.url) ? (
+      <a class="btn btn-ghost" href={l.url} target="_blank" rel="noopener" data-track="local_events_click" data-track-destination="denver_event_dj">
+        Visit {l.name} <span aria-hidden="true">↗</span>
+      </a>
+    ) : (
+      <span class="btn ph">{l.name} <span class="ph-tag">Add URL</span></span>
+    )}
+  </div>
+</aside>
+)}
+
+<style>
+  .local { border-top: 1px solid var(--line); padding: 2.5rem 0; }
+  .inner { display: grid; gap: 1.25rem; align-items: center; }
+  @media (min-width: 820px) { .inner { grid-template-columns: 1fr auto; gap: 3rem; } }
+  .label { margin: 0 0 .35rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .txt { margin: 0; color: var(--muted); max-width: 60ch; font-size: .9375rem; }
+  .btn { width: 100%; }
+  @media (min-width: 820px) { .btn { width: auto; } }
+</style>

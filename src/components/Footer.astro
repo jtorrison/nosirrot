@@ -1,0 +1,47 @@
+---
+import { site } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap inner">
+    <p class="mark display">{site.artist.name}</p>
+    <p class="small muted">© {year} {site.artist.name}. {site.artist.base}.</p>
+    <a class="small" href={`mailto:${site.contact.bookingEmail}`}>{site.contact.bookingEmail}</a>
+  </div>
+</footer>
+
+<!-- Mobile sticky booking bar: appears after the hero, hides at the form. -->
+<div class="sticky" data-sticky hidden>
+  <a href="#book" class="btn btn-primary" data-track="book_cta_click" data-track-location="sticky_mobile">Book {site.artist.name} <span aria-hidden="true">→</span></a>
+</div>
+
+<style>
+  .ftr { border-top: 1px solid var(--line); padding: 3rem 0 calc(6rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 760px) { .ftr { padding-bottom: 3rem; } }
+  .inner { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: baseline; justify-content: space-between; }
+  .mark { font-size: 1.25rem; flex-basis: 100%; }
+  @media (min-width: 760px) { .mark { flex-basis: auto; } }
+  .inner p { margin: 0; }
+  .sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: .75rem var(--pad) calc(.75rem + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(9,9,10,0), rgba(9,9,10,.92) 35%);
+    transform: translateY(110%); transition: transform .3s ease;
+  }
+  .sticky.on { transform: none; }
+  .sticky .btn { width: 100%; }
+  @media (min-width: 760px) { .sticky { display: none; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky]');
+  const hero = document.getElementById('top');
+  const book = document.getElementById('book');
+  if (bar && hero && book && matchMedia('(max-width: 759px)').matches) {
+    bar.hidden = false;
+    let pastHero = false, atBook = false;
+    const update = () => bar.classList.toggle('on', pastHero && !atBook);
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(([e]) => { atBook = e.isIntersecting; update(); }, { rootMargin: '0px 0px -30% 0px' }).observe(book);
+  }
+</script>

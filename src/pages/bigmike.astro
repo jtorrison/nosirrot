@@ -1,0 +1,19 @@
+---
+/** Shareable promo link: /bigmike → home page, scrolled to the BIG MIKE booking button, tagged for analytics. */
+import { site } from '../config/site';
+const target = `/?utm_source=referral&utm_medium=partner&utm_campaign=bigmike#bigmike`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content={`0; url=${target}`} />
+  <link rel="canonical" href={site.domain} />
+  <title>{site.artist.name} | {site.referral.partner}</title>
+  <script is:inline define:vars={{ target }}>location.replace(target);</script>
+</head>
+<body style="background:#09090a;color:#f3f1ec;font-family:system-ui;padding:2rem">
+  <a href={target} style="color:#ff5a1f">Continue →</a>
+</body>
+</html>

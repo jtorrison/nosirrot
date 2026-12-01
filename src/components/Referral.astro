@@ -1,0 +1,34 @@
+---
+/** BIG MIKE referral: one button that opens a booking email with the code in the subject. */
+import { site } from '../config/site';
+const { referral: r, contact: c, booking: b, artist } = site;
+const subject = `${b.subject} (${r.code} referral)`;
+const body = `Hi ${c.bookingName},\n\n${r.partner} sent me. I'd like to book ${artist.name} with the ${r.code} referral.\n\n${b.include.map((x) => `${x}: `).join('\n')}\n\nThanks,\n`;
+const mailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+---
+<section id="bigmike" class="ref" aria-labelledby="ref-h">
+  <div class="wrap inner">
+    <div>
+      <p class="kicker">Referral</p>
+      <h2 id="ref-h" class="display">Sent by {r.partner}?</h2>
+      <p class="sub">Put <strong class="code">{r.code}</strong> in your booking email and get <strong>{r.percent}% off</strong>.</p>
+      <p class="terms small">{r.terms}</p>
+    </div>
+    <a href={mailto} class="btn btn-primary" data-track="referral_email_click" data-track-code={r.code} data-lead data-referral={r.code}>
+      Book with {r.code} <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .ref { border-top: 1px solid var(--line); background: var(--surface); padding: clamp(3rem, 7vw, 4.5rem) 0; }
+  .inner { display: grid; gap: 1.75rem; align-items: end; }
+  @media (min-width: 860px) { .inner { grid-template-columns: 1fr auto; gap: 4rem; } }
+  h2 { font-size: clamp(1.8rem, 6vw, 3rem); margin-bottom: 1rem; }
+  .sub { margin: 0; color: var(--muted); font-size: 1.0625rem; }
+  .sub strong { color: var(--text); font-weight: 600; }
+  .code { font-family: var(--display); font-stretch: 115%; letter-spacing: .06em; color: var(--accent) !important; }
+  .terms { margin: .75rem 0 0; color: var(--dim); }
+  .btn { width: 100%; }
+  @media (min-width: 860px) { .btn { width: auto; } }
+</style>

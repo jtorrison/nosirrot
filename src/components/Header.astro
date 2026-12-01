@@ -1,0 +1,47 @@
+---
+import { site, has } from '../config/site';
+const nav = [
+  { href: '#listen', label: 'Listen' },
+  { href: '#watch', label: 'Watch' },
+  { href: '#about', label: 'About' },
+];
+---
+<header class="hdr" data-hdr>
+  <div class="wrap hdr-in">
+    <a href="#top" class="mark" aria-label={`${site.artist.name} home`}>
+      {has(site.logo.header) ? <img src={site.logo.header} alt={site.artist.name} height="22" /> : site.artist.name}
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a href="#book" class="btn btn-primary hdr-cta" data-track="book_cta_click" data-track-location="header">Book</a>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h);
+    transition: background-color .3s, border-color .3s;
+    border-bottom: 1px solid transparent;
+  }
+  .hdr.is-solid { background: rgba(9,9,10,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--line); }
+  .hdr-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .mark { font-family: var(--display); font-stretch: 125%; font-weight: 800; letter-spacing: .04em; text-decoration: none; font-size: 1.05rem; }
+  .mark img { height: 22px; width: auto; }
+  nav ul { display: none; list-style: none; margin: 0; padding: 0; gap: 2.25rem; }
+  nav a { text-decoration: none; font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--text); }
+  .hdr-cta { --h: 2.5rem; padding: 0 1.1rem; font-size: .75rem; }
+  @media (min-width: 760px) { nav ul { display: flex; } }
+</style>
+
+<script>
+  const hdr = document.querySelector<HTMLElement>('[data-hdr]');
+  if (hdr) {
+    const onScroll = () => hdr.classList.toggle('is-solid', window.scrollY > 40);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

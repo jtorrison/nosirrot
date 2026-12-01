@@ -1,0 +1,31 @@
+---
+import { site, has, ph } from '../config/site';
+const items = site.socials.filter((s) => has(s.url) || ph);
+---
+{items.length > 0 && (
+<section id="follow" class="section">
+  <div class="wrap">
+    <p class="kicker">Follow</p>
+    <ul class="soc">
+      {items.map((s) => (
+        <li>
+          {has(s.url)
+            ? <a href={s.url} target="_blank" rel="noopener me" data-track="social_click" data-track-network={s.label.toLowerCase()}>{s.label}<span aria-hidden="true">↗</span></a>
+            : <span class="ph">{s.label} <span class="ph-tag">Add URL</span></span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+)}
+
+<style>
+  .soc { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .soc a, .soc span.ph {
+    display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: 0 1.25rem;
+    border: 1px solid var(--line); border-radius: 99px; text-decoration: none;
+    font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: .9375rem;
+    letter-spacing: .04em; text-transform: uppercase; transition: border-color .2s, color .2s;
+  }
+  .soc a:hover { border-color: var(--accent); color: var(--accent); }
+</style>

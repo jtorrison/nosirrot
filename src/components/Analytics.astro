@@ -1,0 +1,40 @@
+---
+import { site, has } from '../config/site';
+const { ga4Id, googleAds, metaPixelId, plausibleDomain } = site.analytics;
+const gtagId = has(ga4Id) ? ga4Id : has(googleAds.id) ? googleAds.id : '';
+const cfg = { adsId: googleAds.id, adsLeadLabel: googleAds.leadLabel };
+---
+<script is:inline define:vars={{ cfg }}>window.__NOS_CFG = cfg;</script>
+
+{gtagId && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gtagId}`}></script>
+    <script is:inline define:vars={{ ga4Id, adsId: googleAds.id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      if (ga4Id) gtag('config', ga4Id);
+      if (adsId) gtag('config', adsId);
+    </script>
+  </>
+)}
+
+{has(plausibleDomain) && (
+  <script is:inline defer data-domain={plausibleDomain} src="https://plausible.io/js/script.outbound-links.js"></script>
+)}
+
+{has(metaPixelId) && (
+  <script is:inline define:vars={{ metaPixelId }}>
+    // Meta Pixel: deferred until the browser is idle so it never competes with first paint.
+    (window.requestIdleCallback || setTimeout)(function () {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', metaPixelId);
+      fbq('track', 'PageView');
+    });
+  </script>
+)}

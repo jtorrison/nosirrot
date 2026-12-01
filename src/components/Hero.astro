@@ -1,0 +1,148 @@
+---
+import { site, has, ph } from '../config/site';
+const { hero, artist } = site;
+const hasVideo = [hero.mobile.mp4, hero.mobile.webm, hero.desktop.mp4, hero.desktop.webm].some(has);
+const sources = JSON.stringify({ mobile: hero.mobile, desktop: hero.desktop });
+---
+<section id="top" class="hero" aria-label="Introduction">
+  <div class="media" aria-hidden="true">
+    {has(hero.poster) && (
+      <picture>
+        {has(hero.posterMobile) && <source media="(max-width: 767px)" srcset={hero.posterMobile} />}
+        <img class="poster" src={hero.poster} alt="" fetchpriority="high" decoding="async" />
+      </picture>
+    )}
+    {hasVideo && (
+      <video class="vid" data-hero-video data-sources={sources} muted loop playsinline preload="none"></video>
+    )}
+    <div class="ambient"></div>
+    <div class="scrim"></div>
+  </div>
+
+  {ph && !hasVideo && (
+    <p class="ph-note"><span class="ph-tag">Placeholder</span> Hero video: set <code>hero</code> in site.ts</p>
+  )}
+
+  <div class="wrap content">
+    <p class="kicker">{artist.role} · {artist.base}</p>
+    {has(site.logo.hero)
+      ? <h1 class="logo"><img src={site.logo.hero} alt={artist.name} fetchpriority="high" /></h1>
+      : <h1 class="display wordmark">{artist.name}</h1>}
+    <p class="tagline">{artist.tagline}</p>
+    <div class="ctas">
+      <a href="#book" class="btn btn-primary" data-track="book_cta_click" data-track-location="hero">
+        Book {artist.name} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="#listen" class="btn btn-ghost">Listen</a>
+    </div>
+  </div>
+
+  {hasVideo && (
+    <button class="vid-toggle" type="button" data-video-toggle aria-pressed="false" hidden>
+      <span class="lbl">Pause video</span>
+    </button>
+  )}
+</section>
+
+<style>
+  .hero {
+    position: relative; min-height: 100svh; display: flex; align-items: flex-end;
+    padding: calc(var(--header-h) + 2rem) 0 clamp(3rem, 9vh, 6rem); overflow: hidden; isolation: isolate;
+  }
+  .media { position: absolute; inset: 0; z-index: -1; background: #050506; }
+  .poster, .vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vid { opacity: 0; transition: opacity 1.2s ease; }
+  .vid.is-playing { opacity: 1; }
+
+  /* Abstract light field: shows when no footage is set, and behind the poster while loading. No fabricated imagery. */
+  .ambient {
+    position: absolute; inset: -20%;
+    background:
+      radial-gradient(40% 35% at 70% 30%, rgba(255,90,31,.32), transparent 70%),
+      radial-gradient(35% 30% at 20% 75%, rgba(120,110,255,.14), transparent 70%),
+      radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,.04), transparent 70%);
+    animation: drift 18s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .poster ~ .ambient { opacity: .35; }
+  @keyframes drift { to { transform: translate3d(-4%, 3%, 0) scale(1.08); } }
+  .scrim {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(9,9,10,.6) 0%, rgba(9,9,10,0) 22%, rgba(9,9,10,.35) 45%, rgba(9,9,10,.92) 75%, rgba(9,9,10,.98) 100%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+  }
+
+  .content { position: relative; }
+  .wordmark {
+    /* Sized to fill the content width exactly (ratio tuned for 8 chars at 118% width). */
+    font-size: min(calc((100vw - 2 * var(--pad)) / 6.5), calc((var(--max) - 2 * var(--pad)) / 6.5));
+    font-stretch: 118%;
+    line-height: .82; letter-spacing: -.02em;
+    margin-left: -.04em;
+  }
+  .logo { margin: 0; }
+  .logo img { width: min(100%, 820px); height: auto; filter: drop-shadow(0 2px 24px rgba(0,0,0,.5)); }
+  .tagline {
+    font-family: var(--display); font-stretch: 100%; font-weight: 400;
+    font-size: clamp(1.15rem, 3.4vw, 1.75rem); color: var(--muted); margin: 1.25rem 0 2rem;
+  }
+  .ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .ctas .btn { flex: 1 1 auto; }
+  @media (min-width: 560px) { .ctas .btn { flex: 0 0 auto; } }
+
+  .ph-note { position: absolute; top: calc(var(--header-h) + 1rem); left: var(--pad); margin: 0; font-size: .8125rem; color: var(--dim); display: flex; gap: .5rem; align-items: center; }
+  .ph-note code { color: #c9c6bf; }
+
+  .vid-toggle {
+    position: absolute; right: var(--pad); bottom: 1.25rem; z-index: 2;
+    background: rgba(9,9,10,.5); color: var(--muted); border: 1px solid var(--line); border-radius: 99px;
+    font: 500 .75rem/1 var(--body); padding: .55rem .85rem; cursor: pointer;
+  }
+  .vid-toggle:hover { color: var(--text); }
+</style>
+
+<script>
+  import { track } from '../scripts/track';
+
+  const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-video-toggle]');
+
+  function startHeroVideo() {
+    if (!v) return;
+    const conn = (navigator as any).connection;
+    const saveData = conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (saveData || reduced) return; // poster only
+
+    const s = JSON.parse(v.dataset.sources || '{}');
+    const set = matchMedia('(max-width: 767px)').matches ? s.mobile : s.desktop;
+    if (!set || !(set.webm || set.mp4)) return; // no video for this screen size: keep the still
+    const pick = set;
+    if (pick.webm) v.append(Object.assign(document.createElement('source'), { src: pick.webm, type: 'video/webm' }));
+    if (pick.mp4) v.append(Object.assign(document.createElement('source'), { src: pick.mp4, type: 'video/mp4' }));
+    v.load();
+    v.addEventListener('playing', () => { v.classList.add('is-playing'); if (toggle) toggle.hidden = false; }, { once: true });
+    v.play().catch(() => {});
+
+    // Pause off-screen to save battery and data.
+    new IntersectionObserver(([e]) => {
+      if (v.dataset.userPaused) return;
+      e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+    }).observe(v);
+  }
+
+  toggle?.addEventListener('click', () => {
+    if (!v) return;
+    const pausing = !v.paused;
+    pausing ? v.pause() : v.play();
+    v.dataset.userPaused = pausing ? '1' : '';
+    toggle.setAttribute('aria-pressed', String(pausing));
+    toggle.querySelector('.lbl')!.textContent = pausing ? 'Play video' : 'Pause video';
+    track('hero_video_toggle', { state: pausing ? 'paused' : 'playing' });
+  });
+
+  // Load video only after the page is fully loaded and the main thread is idle.
+  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(startHeroVideo, { timeout: 2500 }) : setTimeout(startHeroVideo, 800));
+  document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+</script>
