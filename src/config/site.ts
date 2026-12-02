@@ -17,13 +17,14 @@
 export const site = {
   /**
    * Colour palette (layout is identical in all of them):
-   * 'current'    black + orange (live default until a new one is approved)
+   * 'sunset'     APPROVED default: golden hour into afterhours
+   * 'current'    black + orange (previous)
    * 'refined'    C: orange + subtle purple details
    * 'afterhours' A: electric purple buttons, hot pink details
    * 'pink'       B: hot pink buttons, lavender details
    * 'sunset'     golden hour: sunset pink buttons, lavender + peach details
    */
-  palette: 'current' as 'current' | 'refined' | 'afterhours' | 'pink' | 'sunset',
+  palette: 'sunset' as 'current' | 'refined' | 'afterhours' | 'pink' | 'sunset',
 
   /** Flip to false before launch to hide every unfilled slot. */
   showPlaceholders: true,

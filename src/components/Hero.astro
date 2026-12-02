@@ -103,7 +103,8 @@ const sources = JSON.stringify({ mobile: hero.mobile, desktop: hero.desktop });
     .media { transform: scale(1.12); transform-origin: 50% 35%; }
     /* CSS scroll-driven version lives in the is:inline <style> below (kept out of the minifier, which merges it into a shorthand older engines reject). */
     :global(.hero.js-pull) .media { transform: translate3d(0, calc(var(--p, 0) * 10%), 0) scale(calc(1.12 - var(--p, 0) * .12)); }
-    :global(.hero.js-pull) .content { transform: translate3d(0, calc(var(--p, 0) * -9vh), 0); opacity: calc(1 - var(--p, 0) * .5); }
+    :global(.hero.js-pull) .content { transform: translate3d(0, calc(var(--p, 0) * -9vh), 0); }
+    :global(.hero.js-pull) .content > :not(.ctas) { opacity: calc(1 - var(--p, 0) * .5); }
   }
 
   .ph-note { position: absolute; top: calc(var(--header-h) + 1rem); left: var(--pad); margin: 0; font-size: .8125rem; color: var(--dim); display: flex; gap: .5rem; align-items: center; }
@@ -122,10 +123,12 @@ const sources = JSON.stringify({ mobile: hero.mobile, desktop: hero.desktop });
   @supports (animation-timeline: scroll()) {
     #top .media { animation-name: hero-pull; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: scroll(root block); animation-range: 0 100vh; }
     #top .content { animation-name: hero-lift; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+    #top .content > :not(.ctas) { animation-name: hero-fade; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: scroll(root block); animation-range: 0 100vh; }
   }
 }
 @keyframes hero-pull { from { transform: scale(1.12); } to { transform: translate3d(0, 10%, 0) scale(1); } }
-@keyframes hero-lift { to { transform: translate3d(0, -9vh, 0); opacity: .5; } }
+@keyframes hero-lift { to { transform: translate3d(0, -9vh, 0); } }
+@keyframes hero-fade { to { opacity: .5; } }  /* text only: booking buttons stay at full opacity */
 </style>
 
 <script>
