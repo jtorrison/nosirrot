@@ -28,6 +28,8 @@
   --accent-2: var(--accent); /* secondary: music/video controls, small details */
   --accent-2-ink: #0b0b0b;
   --glow-2: rgba(120,110,255,.14);
+  --warm: var(--accent);      /* warm glow in the hero */
+  --tagline: var(--muted);    /* "Let's go dancing." */
   --ok: #b6f36a;
 
   --display: 'Archivo Display', 'Archivo Fallback', Arial, sans-serif;
@@ -152,6 +154,16 @@ a.row-link:hover { color: var(--accent); padding-left: .5rem; }
   --accent: #ff4fa6; --accent-hover: #ff6bb5; --accent-ink: #121014;
   --accent-2: #ae8aff; --accent-2-ink: #121014;
   --glow-2: rgba(174,138,255,.14);
+}
+
+:root[data-palette="sunset"] {           /* Golden hour into afterhours */
+  --bg: #101014; --surface: #18161b; --surface-2: #1f1c22; --line: #2c282e;
+  --text: #fff5f4; --muted: #bdb0b2; --dim: #a09396;
+  --accent: #ff6ca8; --accent-hover: #ff85b8; --accent-ink: #101014;   /* sunset pink: booking buttons */
+  --accent-2: #c19aff; --accent-2-ink: #101014;                        /* soft lavender: play buttons, labels */
+  --warm: #ffbd91;                                                     /* sunset peach: hero glow, tagline */
+  --tagline: #ffbd91;
+  --glow-2: rgba(193,154,255,.16);
 }
 
 @media (prefers-reduced-motion: reduce) {
