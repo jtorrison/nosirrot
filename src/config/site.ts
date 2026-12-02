@@ -15,6 +15,15 @@
  */
 
 export const site = {
+  /**
+   * Colour palette (layout is identical in all of them):
+   * 'current'    black + orange (live default until a new one is approved)
+   * 'refined'    C: orange + subtle purple details
+   * 'afterhours' A: electric purple buttons, hot pink details
+   * 'pink'       B: hot pink buttons, lavender details
+   */
+  palette: 'current' as 'current' | 'refined' | 'afterhours' | 'pink',
+
   /** Flip to false before launch to hide every unfilled slot. */
   showPlaceholders: true,
 
@@ -23,7 +32,7 @@ export const site = {
 
   artist: {
     name: 'NOSIRROT',
-    role: 'DJ & Electronic Music Producer',
+    role: 'House DJ & Producer',
     base: 'Denver, Colorado',
     /** Signature line from the artist's own published bio. */
     tagline: "Let's go dancing.",
@@ -32,15 +41,9 @@ export const site = {
      * Add only verified credits (venues, festivals, support slots, labels).
      */
     bio: [
-      'NOSIRROT is a DJ and electronic music producer from Denver, the Mile High City. He makes dirty beats, plays late-night dance parties, and builds his sets around his own productions and edits.',
-      'From Denver’s dance venues to Aspen and a February 2026 set in New York, the job is the same: bring people together and get the room moving. Let’s go dancing.',
-    ],
-    /** Quick facts shown beside the bio. Edit or remove freely. */
-    facts: [
-      { label: 'Based', value: 'Denver, CO' },
-      { label: 'Format', value: 'DJ sets · Original productions' },
-      { label: 'Sound', value: '' }, // e.g. 'House / Bass'. Empty = hidden
-      { label: 'Available for', value: 'Clubs · Festivals · Brand events' },
+      'Denver-based house DJ and producer. Been behind the decks since I was 16.',
+      'From Ibiza and New York to Aspen, Italy, Colombia, and everywhere in between. Clubs, headline sets, opening sets, and a whole lot of unforgettable nights.',
+      'Just getting started.',
     ],
   },
 
@@ -113,9 +116,9 @@ export const site = {
    * `context` should be factual: e.g. 'Live set · [Venue], Denver · 2026'.
    */
   clips: [
+    { title: 'Aspen', context: 'Opening for Cedric Gervais', type: 'file', id: '', src: '/media/clip-aspen-1.mp4', poster: '/media/clip-aspen-1-poster.jpg' },
     { title: 'New York', context: 'Live, February 2026', type: 'file', id: '', src: '/media/clip-ny.mp4', poster: '/media/clip-ny-poster.jpg' },
-    { title: 'Aspen', context: 'Live at Madame Ushi', type: 'file', id: '', src: '/media/clip-aspen-1.mp4', poster: '/media/clip-aspen-1-poster.jpg' },
-    { title: 'Aspen', context: 'Live at Madame Ushi', type: 'file', id: '', src: '/media/clip-aspen-2.mp4', poster: '/media/clip-aspen-2-poster.jpg' },
+    { title: 'Aspen', context: 'Opening for Cedric Gervais', type: 'file', id: '', src: '/media/clip-aspen-2.mp4', poster: '/media/clip-aspen-2-poster.jpg' },
   ] as Clip[],
 
   music: {
@@ -126,47 +129,19 @@ export const site = {
     mixes: 'https://soundcloud.com/nosirrot/sets/nosirrot-live-dj-mixes',
 
     /**
-     * START HERE: the three things a promoter should hear first.
-     * Paste the exact track URLs where marked. Until then each card
-     * falls back to the profile link shown in `fallback`.
+     * LISTEN: each item shows small artwork and a Play button that loads the
+     * SoundCloud player only when tapped (no third-party iframes on page load).
+     * `type` is a plain label: 'Live DJ set', 'Remix', 'Original', 'Playlist'.
      */
-    highlights: [
-      {
-        label: 'Most played mix',
-        title: 'Live in New York',
-        sub: 'February 2026',
-        platform: 'SoundCloud',
-        url: '', // paste the SoundCloud link to the New York set
-        fallback: 'https://soundcloud.com/nosirrot/sets/nosirrot-live-dj-mixes',
-      },
-      {
-        label: 'Most popular edit',
-        title: 'Frank Ocean, Godspeed',
-        sub: 'NOSIRROT Remix',
-        platform: 'SoundCloud',
-        url: 'https://soundcloud.com/nosirrot/frank-ocean-godspeed-nosirrot-remix',
-        fallback: 'https://soundcloud.com/nosirrot',
-      },
-      {
-        label: 'Most popular original',
-        title: 'With the Blame',
-        sub: 'Original',
-        platform: 'Spotify',
-        url: '', // paste the Spotify track link
-        fallback: 'https://open.spotify.com/artist/0yLWpIq0YZ3AjCQhjTNyEx',
-      },
-    ],
-
-    /** SoundCloud track to load in the player when tapped. */
-    soundcloudEmbed: 'https://soundcloud.com/nosirrot/frank-ocean-godspeed-nosirrot-remix',
-
-    /** Original productions. Paste each Spotify track URL; empty = artist page. */
-    originals: [
-      { title: 'With the Blame', url: '' },
-      { title: 'It’s Ok', url: '' },
-      { title: 'Feel Good Machine', url: '' },
-      { title: 'Dusk', url: '' },
-    ],
+    sets: [
+      { type: 'Live DJ set', title: 'New York Debut', sub: 'February 2026', url: 'https://soundcloud.com/nosirrot/ny-debut-nosirrot-live-2-6', art: '/media/art-ny.webp' },
+      { type: 'Live DJ set', title: 'Halloween 2026', sub: '', url: 'https://soundcloud.com/nosirrot/halloween-2026', art: '/media/art-halloween.webp' },
+      { type: 'Playlist', title: 'All NOSIRROT live DJ mixes', sub: '', url: 'https://soundcloud.com/nosirrot/sets/nosirrot-live-dj-mixes', art: '/media/art-mixes.webp' },
+    ] as Track[],
+    tracks: [
+      { type: 'Remix', title: 'Godspeed (NOSIRROT Remix)', sub: 'Frank Ocean', url: 'https://soundcloud.com/nosirrot/frank-ocean-godspeed-nosirrot-remix', art: '' },
+      { type: 'Original', title: 'With The Blame', sub: 'feat. JAYNE', url: 'https://soundcloud.com/nosirrot/with-the-blame', art: '', more: { label: 'All platforms', url: 'https://ffm.to/nosi-blame' } },
+    ] as Track[],
   },
 
   /** Primary artist Instagram: @nosirrot. */
@@ -179,13 +154,17 @@ export const site = {
   ],
 
   /**
-   * ENDORSEMENT: Big Mike's video. Put his exact words in `quote`
+   * ENDORSEMENT: Mike Majlak's video. Put his exact words in `quote`
    * (one or two lines pulled from the video). Empty quote = video only.
    */
   endorsement: {
-    name: 'BIG MIKE',
-    context: 'We played together for a week in Ibiza.',
-    quote: '', // paste Big Mike's exact line from the video
+    name: 'Mike Majlak',
+    /** NOSIRROT's own words (not a quote from Mike). */
+    body: [
+      'Spent a week DJing for Mike and his crew in Ibiza back in 2025. Easily one of the best weeks of my life.',
+      'Mike’s become a good friend and was cool enough to record this video for me. You can tell how nervous I am, but I’ll take a good endorsement any day.',
+    ],
+    quote: '', // only Mike's exact, verified words
     video: '/media/bigmike.mp4',
     poster: '/media/bigmike-poster.webp',
   },
@@ -198,7 +177,7 @@ export const site = {
 
   referral: {
     code: 'BIGMIKE',
-    partner: 'BIG MIKE',
+    partner: 'Mike Majlak',
     percent: 10,
     /** Shareable link that opens the booking email with the code in the subject: /bigmike */
     path: '/bigmike',
@@ -209,7 +188,7 @@ export const site = {
   localEvents: {
     name: 'Denver Event DJ',
     url: 'https://denvereventdj.com',
-    blurb: 'Planning a wedding, corporate party or private event in the Denver area? Book those through Denver Event DJ, my local events company.',
+    blurb: 'Looking for a DJ for a wedding or private event? I also run Denver Event DJ, offering weddings, corporate events, and private party DJ services throughout Colorado.',
   },
 
   /**
@@ -236,6 +215,7 @@ export type Clip = {
   poster: string;
 };
 
+export type Track = { type: string; title: string; sub: string; url: string; art: string; more?: { label: string; url: string } };
 export type Moment = { type: 'image' | 'loop'; src: string; poster?: string; alt: string; caption: string; shape: 'wide' | 'tall' };
 
 export const ph = site.showPlaceholders;

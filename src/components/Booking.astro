@@ -12,12 +12,12 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
   <div class="wrap grid">
     <div>
       <p class="kicker">Booking</p>
-      <h2 class="display h2">Book<br />{artist.name}</h2>
-      <p class="muted intro">Clubs, festivals, brand events and select private events. Send one email and we'll take it from there.</p>
+      <h2 class="display h2">Want to book<br />{artist.name}?</h2>
+      <p class="intro">Let's make it happen.</p>
     </div>
 
     <div class="box">
-      <p class="label">Email</p>
+      <p class="label">Email management</p>
       <a class="addr" href={mailto} data-booking-email data-location="booking_address">{c.bookingEmail}</a>
       <p class="who">{c.bookingName} · {c.bookingCompany}</p>
 
@@ -45,7 +45,7 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
 <style>
   .grid { display: grid; gap: 2.5rem; }
   @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(3rem, 6vw, 6rem); align-items: end; } }
-  .intro { max-width: 40ch; margin: 0; }
+  .intro { max-width: 40ch; margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.4rem); }
   .box { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.4rem, 4vw, 2.5rem); }
   .label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .5rem; }
   .addr {
@@ -58,7 +58,7 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
   .actions { display: grid; gap: .6rem; }
   .actions .btn { white-space: nowrap; padding: 0 1.1rem; }
   @media (min-width: 520px) { .actions { grid-template-columns: 1.4fr 1fr; } }
-  .refl { display: block; margin-top: 1rem; padding: .85rem 1rem; border: 1px dashed rgba(255,90,31,.5); border-radius: var(--radius); text-decoration: none; font-size: .9375rem; color: var(--muted); transition: border-color .2s, color .2s; }
+  .refl { display: block; margin-top: 1rem; padding: .85rem 1rem; border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent); border-radius: var(--radius); text-decoration: none; font-size: .9375rem; color: var(--muted); transition: border-color .2s, color .2s; }
   .refl strong { color: var(--accent); font-weight: 600; }
   .refl:hover { border-style: solid; color: var(--text); }
   .inc { margin-top: 2rem; }

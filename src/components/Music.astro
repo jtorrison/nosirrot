@@ -1,69 +1,69 @@
 ---
-import { site, has, ph } from '../config/site';
+/**
+ * Listen: live DJ sets first, then a remix and an original, then catalog links.
+ * Each Play button swaps in the SoundCloud player on tap; nothing third-party loads before that.
+ * The plain SoundCloud link is always there as a fallback.
+ */
+import { site, has, type Track } from '../config/site';
 const m = site.music;
 
-const highlights = m.highlights.map((h) => ({ ...h, href: has(h.url) ? h.url : h.fallback, exact: has(h.url) }));
-const originals = m.originals.map((o) => ({ ...o, href: has(o.url) ? o.url : m.spotify }));
+const player = (url: string) =>
+  `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false`;
+
 const links = [
-  { label: 'Spotify', url: m.spotify, meta: 'Originals', key: 'spotify' },
-  { label: 'SoundCloud', url: m.soundcloud, meta: 'Edits & remixes', key: 'soundcloud' },
-  { label: 'Live mixes', url: m.mixes, meta: 'SoundCloud', key: 'soundcloud_mixes' },
-  { label: 'Apple Music', url: m.appleMusic, meta: 'Stream', key: 'apple_music' },
-  { label: 'YouTube', url: m.youtube, meta: 'Video', key: 'youtube' },
+  { label: 'SoundCloud', url: m.soundcloud, key: 'soundcloud' },
+  { label: 'Spotify', url: m.spotify, key: 'spotify' },
+  { label: 'Apple Music', url: m.appleMusic, key: 'apple_music' },
+  { label: 'YouTube', url: m.youtube, key: 'youtube' },
 ].filter((l) => has(l.url));
 
-const scSrc = has(m.soundcloudEmbed)
-  ? `https://w.soundcloud.com/player/?url=${encodeURIComponent(m.soundcloudEmbed)}&color=%23ff5a1f&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false`
-  : '';
+const groups: { label: string; items: Track[]; big: boolean }[] = [
+  { label: 'Live DJ sets', items: m.sets, big: true },
+  { label: 'Remix & original', items: m.tracks, big: false },
+];
 ---
 <section id="listen" class="section">
   <div class="wrap">
-    <p class="kicker">Start here</p>
+    <p class="kicker">Music</p>
     <h2 class="display h2">Listen</h2>
 
-    <div class="hl">
-      {highlights.map((h) => (
-        <a class="card" href={h.href} target="_blank" rel="noopener"
-           data-track="music_click" data-track-platform={h.platform.toLowerCase()} data-track-item={h.title}>
-          <span class="lbl">{h.label}</span>
-          <span class="ttl">{h.title}</span>
-          <span class="sub">{h.sub}</span>
-          <span class="go">Play on {h.platform} <span aria-hidden="true">↗</span></span>
-          {ph && !h.exact && <span class="ph-tag fix">Paste exact link</span>}
-        </a>
-      ))}
-    </div>
-
-    <div class="grid">
-      <div>
-        <p class="label">Original productions</p>
-        <ol class="tracks">
-          {originals.map((t, i) => (
-            <li>
-              <a href={t.href} target="_blank" rel="noopener" data-track="music_click" data-track-platform="spotify" data-track-item={t.title}>
-                <span class="n">{String(i + 1).padStart(2, '0')}</span>
-                <span class="t">{t.title}</span>
-                <span class="arr" aria-hidden="true">↗</span>
-              </a>
+    {groups.map((g) => (
+      <div class="group">
+        <p class="label">{g.label}</p>
+        <ul class={`list ${g.big ? 'big' : ''}`}>
+          {g.items.map((t) => (
+            <li class="item" data-player-wrap>
+              <div class="row">
+                {has(t.art)
+                  ? <img class="art" src={t.art} alt="" width="160" height="160" loading="lazy" decoding="async" />
+                  : null}
+                <div class="meta">
+                  <span class="type">{t.type}</span>
+                  <span class="ttl">{t.title}</span>
+                  {has(t.sub) && <span class="sub">{t.sub}</span>}
+                </div>
+                <div class="acts">
+                  <button class="play" type="button" data-player={player(t.url)} data-title={t.title}
+                    aria-label={`Play ${t.title} on this page`}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="alt">
+                <a href={t.url} target="_blank" rel="noopener" data-track="music_click" data-track-platform="soundcloud" data-track-item={t.title}>SoundCloud ↗</a>
+                {t.more && <a href={t.more.url} target="_blank" rel="noopener" data-track="music_click" data-track-platform="smart_link" data-track-item={t.title}>{t.more.label} ↗</a>}
+              </p>
             </li>
           ))}
-        </ol>
-
-        {scSrc && (
-          <button class="sc" type="button" data-sc={scSrc} data-track="music_play" data-track-platform="soundcloud_embed">
-            <span class="sc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-            <span><strong>Play the Godspeed remix here</strong><span class="muted small">Loads the SoundCloud player</span></span>
-          </button>
-        )}
+        </ul>
       </div>
+    ))}
 
-      <ul class="rows">
+    <div class="group">
+      <p class="label">Full catalog</p>
+      <ul class="cat">
         {links.map((l) => (
-          <li>
-            <a class="row-link" href={l.url} target="_blank" rel="noopener" data-track="music_click" data-track-platform={l.key}>
-              {l.label} <span class="meta">{l.meta} ↗</span>
-            </a>
-          </li>
+          <li><a href={l.url} target="_blank" rel="noopener" data-track="music_click" data-track-platform={l.key}>{l.label} ↗</a></li>
         ))}
       </ul>
     </div>
@@ -71,49 +71,53 @@ const scSrc = has(m.soundcloudEmbed)
 </section>
 
 <style>
-  .hl { display: grid; gap: .75rem; margin-bottom: clamp(3rem, 7vw, 5rem); }
-  @media (min-width: 820px) { .hl { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
-  .card {
-    position: relative; display: flex; flex-direction: column; gap: .3rem;
-    padding: 1.4rem 1.25rem 1.25rem; min-height: 11rem;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-    text-decoration: none; transition: border-color .2s, transform .2s;
+  .group + .group { margin-top: 2.5rem; }
+  .label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .75rem; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  @media (min-width: 900px) { .list.big { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } .list:not(.big) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+  .item { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .75rem; transition: border-color .2s; min-width: 0; }
+  .item:hover { border-color: color-mix(in srgb, var(--accent-2) 60%, var(--line)); }
+  .row { display: flex; align-items: center; gap: .9rem; min-width: 0; }
+  .art { width: 64px; height: 64px; flex: none; object-fit: cover; border-radius: 4px; background: var(--surface-2); }
+  .big .art { width: 72px; height: 72px; }
+  .meta { display: flex; flex-direction: column; gap: .1rem; min-width: 0; flex: 1; }
+  .type { font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .ttl { font-family: var(--display); font-stretch: 112%; font-weight: 700; text-transform: uppercase; font-size: 1.02rem; line-height: 1.15; overflow-wrap: anywhere; }
+  .sub { color: var(--muted); font-size: .875rem; }
+  .acts { flex: none; }
+  .play {
+    width: 3rem; height: 3rem; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center; background: var(--accent-2); color: var(--accent-2-ink); transition: transform .2s;
   }
-  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .card .lbl { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-  .card .ttl { font-family: var(--display); font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.6rem); line-height: 1.05; margin-top: .35rem; }
-  .card .sub { color: var(--muted); font-size: .9375rem; }
-  .card .go { margin-top: auto; padding-top: 1rem; font-size: .875rem; font-weight: 600; }
-  .card .fix { position: absolute; bottom: 1.15rem; right: 1rem; }
+  .play:hover { transform: scale(1.06); }
+  .alt { margin: .6rem 0 0; display: flex; gap: 1rem; font-size: .8125rem; }
+  .alt a { color: var(--muted); text-decoration: none; padding: .3rem 0; }
+  .alt a:hover { color: var(--text); }
+  .item :global(iframe) { display: block; width: 100%; height: 166px; border: 0; margin-top: .75rem; border-radius: 4px; background: var(--surface-2); }
 
-  .grid { display: grid; gap: 3rem; }
-  @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; } }
-  .label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .5rem; }
-  .tracks { list-style: none; margin: 0 0 2rem; padding: 0; border-top: 1px solid var(--line); }
-  .tracks li { border-bottom: 1px solid var(--line); }
-  .tracks a { display: flex; gap: 1rem; align-items: baseline; min-height: 3.5rem; padding: .9rem 0; text-decoration: none; transition: color .2s; }
-  .tracks a:hover { color: var(--accent); }
-  .tracks .t { font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: 1.2rem; flex: 1; }
-  .tracks .arr { color: var(--dim); }
-  .n { font: 500 .75rem/1 var(--body); color: var(--accent); }
-  .sc {
-    width: 100%; display: flex; align-items: center; gap: 1rem; text-align: left;
-    padding: 1rem 1.1rem; min-height: 4.5rem; border: 1px solid var(--line); border-radius: var(--radius);
-    background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s;
+  .cat { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .cat a {
+    display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.2rem; border: 1px solid var(--line); border-radius: 99px;
+    text-decoration: none; font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: .9375rem; letter-spacing: .04em; text-transform: uppercase;
+    transition: border-color .2s, color .2s;
   }
-  .sc:hover { border-color: var(--accent); }
-  .sc strong { display: block; font-weight: 600; }
-  .sc-play { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); }
+  .cat a:hover { border-color: var(--accent-2); color: var(--accent-2); }
 </style>
 
 <script>
-  document.querySelector<HTMLButtonElement>('[data-sc]')?.addEventListener('click', (e) => {
-    const btn = e.currentTarget as HTMLButtonElement;
-    const f = document.createElement('iframe');
-    f.src = btn.dataset.sc!;
-    f.allow = 'autoplay';
-    f.title = 'SoundCloud player';
-    Object.assign(f.style, { width: '100%', height: '166px', border: '0' });
-    btn.replaceWith(f);
-  }, { once: true });
+  import { track } from '../scripts/track';
+  // Swap in the SoundCloud player only when asked. One player at a time keeps phones light.
+  document.querySelectorAll<HTMLButtonElement>('[data-player]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const wrap = btn.closest<HTMLElement>('[data-player-wrap]')!;
+      document.querySelectorAll('[data-player-wrap] iframe').forEach((f) => f.remove());
+      const f = document.createElement('iframe');
+      f.src = btn.dataset.player!;
+      f.allow = 'autoplay';
+      f.title = `SoundCloud player: ${btn.dataset.title}`;
+      for (const a of Array.from(wrap.attributes)) if (a.name.startsWith('data-astro-cid')) f.setAttribute(a.name, a.value);
+      wrap.querySelector('.row')!.after(f);
+      track('music_play', { platform: 'soundcloud', item: btn.dataset.title });
+    })
+  );
 </script>

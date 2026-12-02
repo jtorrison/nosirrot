@@ -20,9 +20,10 @@ All content and settings live in **`src/config/site.ts`**:
 | Management contact | `contact.management` |
 | Hero video + poster | `hero` |
 | Performance clips | `clips` (YouTube ID, Vimeo ID, or `/media/` file) |
-| Start-here highlights, originals, streaming links | `music` (profile links pre-filled; paste the NYC mix and With the Blame track links) |
+| Live DJ sets, remix/original, catalog links | `music.sets`, `music.tracks` (SoundCloud players load on tap) |
+| Colour palette | `palette` ('current', 'refined', 'afterhours', 'pink') |
 | Social links | `socials` |
-| BIG MIKE video testimonial + quote | `endorsement` (paste his exact line into `quote`) |
+| Mike Majlak video testimonial + quote | `endorsement` (paste his exact line into `quote`) |
 | Photo collage | `moments` (4 to 6 best shots) |
 | About portrait | `portrait` |
 | Denver Event DJ URL | `localEvents.url` |
@@ -66,9 +67,9 @@ Booking is one email to `contact.bookingEmail` (currently jake@wdbrecords.com).
 - **Copy email** copies the address, for people whose email links don't open an app.
 - A click on any booking email link is the conversion event `booking_email_click`. It measures a click on an email link, not a sent email or a confirmed booking.
 
-## 4. BIG MIKE referral
+## 4. Mike Majlak referral (code BIGMIKE)
 
-- **Share link:** `https://YOUR-DOMAIN.com/bigmike`. It opens the site at the BIG MIKE section, tagged `utm_campaign=bigmike`.
+- **Share link:** `https://YOUR-DOMAIN.com/bigmike`. It opens the site at the referral section, tagged `utm_campaign=bigmike`.
 - **Book with BIGMIKE** opens the booking email with "code BIGMIKE" in the subject and first line.
 - Terms are one line in `referral.terms`.
 
@@ -114,7 +115,7 @@ If you use GA4 or Meta Pixel with visitors in regions that need consent, add a c
 - Body text uses the system font stack: zero bytes to download.
 - Form inputs are 16 px or larger, which stops iOS from zooming in.
 - Tap targets are at least 48 px.
-- `_headers` (Netlify / Cloudflare Pages) and `vercel.json` set long cache lifetimes on hashed assets, fonts and media.
+- GitHub Pages sets its own cache headers (about 10 minutes); asset file names are content-hashed, so updates show up immediately after deploy.
 
 ## 7. Media sources
 
@@ -127,8 +128,6 @@ All media came from `Desktop/Nosirrot Assets` and `Desktop/NOSIRROT/Nosirrot Art
 ## 9. Deploy
 
 - **GitHub Pages (free, same as Denver Event DJ):** push to a repo, then Settings → Pages → Source: GitHub Actions. `.github/workflows/deploy.yml` builds and publishes on every push to `main`. For a custom domain, add it under Settings → Pages and point DNS at GitHub.
-- **Netlify:** connect the repo. `netlify.toml` is already set up.
-- **Vercel / Cloudflare Pages:** build command `npm run build`, output folder `dist`. 
 
 Before launch:
 - Set `domain` in `site.ts` (the build config reads it from there).
@@ -146,6 +145,7 @@ src/
   scripts/
     track.ts              ← one call → GA4 / Ads / Meta / Plausible
   pages/index.astro, pages/bigmike.astro
-public/  brand/ (logo)  fonts/  media/ (web-encoded photos & video)  og.jpg  favicon.svg  robots.txt  _headers
+public/  brand/ (logo)  fonts/  media/ (web-encoded photos & video)  og.jpg  favicon.svg
+  pages/404.astro          ← custom 404 (GitHub Pages serves it automatically)
 scripts/ compress-video.sh  subset-font.py
 ```

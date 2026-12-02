@@ -1,5 +1,5 @@
 ---
-/** BIG MIKE video endorsement. Plays only when tapped. Quote is his exact words, set in site.ts. */
+/** Mike Majlak video endorsement. Plays only when tapped. Quote is his exact words, set in site.ts. */
 import { site, has } from '../config/site';
 const e = site.endorsement;
 ---
@@ -8,11 +8,10 @@ const e = site.endorsement;
   <div class="wrap grid">
     <div class="copy">
       <p class="kicker">Testimonial</p>
-      {has(e.quote)
-        ? <blockquote id="en-h" class="display q">“{e.quote}”</blockquote>
-        : <h2 id="en-h" class="display h2">Endorsed by<br />{e.name}</h2>}
-      <p class="ctx">{e.context}</p>
-      <p class="cap muted small">{has(e.quote) ? `${e.name}, on video.` : 'Hear it from him. Tap to play with sound.'}</p>
+      <h2 id="en-h" class="display h2">Endorsed by<br />{e.name}.</h2>
+      {has(e.quote) && <blockquote class="q">“{e.quote}”<cite>{e.name}</cite></blockquote>}
+      {e.body.map((t) => <p class="ctx">{t}</p>)}
+      <p class="cap muted small">Tap to play with sound.</p>
     </div>
 
     <figure class="vid">
@@ -29,18 +28,19 @@ const e = site.endorsement;
 <style>
   .grid { display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 860px) { .grid { grid-template-columns: 1.2fr .8fr; gap: 5rem; } }
-  .q { font-size: clamp(1.7rem, 5vw, 3rem); line-height: 1.08; text-transform: none; font-stretch: 105%; font-weight: 700; margin: 0 0 1.25rem; }
-  .ctx { font-size: clamp(1.1rem, 2.6vw, 1.35rem); margin: 0 0 .5rem; max-width: 34ch; }
+  .q { font-family: var(--display); font-size: clamp(1.3rem, 3.6vw, 1.9rem); line-height: 1.15; font-weight: 600; margin: 0 0 1.25rem; }
+  .q cite { display: block; margin-top: .5rem; font: 500 .875rem/1 var(--body); color: var(--muted); font-style: normal; }
+  .ctx { font-size: clamp(1.05rem, 2.4vw, 1.2rem); margin: 0 0 1rem; max-width: 44ch; color: var(--text); }
   .cap { margin: 0; }
   .vid { margin: 0; max-width: 420px; width: 100%; justify-self: center; }
   .frame {
     position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 9 / 16;
     border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: var(--surface); cursor: pointer; color: var(--text);
-    box-shadow: 0 30px 80px -30px rgba(255,90,31,.35);
+    box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 35%, transparent);
   }
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .frame :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
-  .play { position: relative; width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); transition: transform .2s; }
+  .play { position: relative; width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-2); color: var(--accent-2-ink); transition: transform .2s; }
   .frame:hover .play { transform: scale(1.08); }
   .tag { position: absolute; left: .8rem; bottom: .8rem; font-size: .75rem; letter-spacing: .1em; background: rgba(0,0,0,.55); padding: .35rem .55rem; border-radius: 3px; }
 </style>
@@ -56,6 +56,6 @@ const e = site.endorsement;
     for (const a of Array.from(btn.attributes)) if (a.name.startsWith('data-astro-cid')) wrap.setAttribute(a.name, a.value);
     wrap.append(v);
     btn.replaceWith(wrap);
-    track('video_play', { video_title: 'BIG MIKE endorsement', provider: 'file' });
+    track('video_play', { video_title: 'Mike Majlak endorsement', provider: 'file' });
   }, { once: true });
 </script>

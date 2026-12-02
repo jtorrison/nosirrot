@@ -1,26 +1,17 @@
 ---
-import { site, has, ph } from '../config/site';
+import { site, has } from '../config/site';
 const { artist } = site;
-const facts = artist.facts.filter((f) => has(f.value) || ph);
 ---
 <section id="about" class="section">
   <div class="wrap grid">
     <div>
-      <p class="kicker">About</p>
-      <h2 class="display h2">Built for<br />the floor</h2>
-      {artist.bio.map((p, i) => <p class={i === 0 ? 'lead' : 'body'}>{p}</p>)}
+      <p class="kicker">NOSIRROT</p>
+      <h2 class="display h2">About</h2>
+      {artist.bio.map((p, i) => <p class={i === 0 ? 'lead' : i === artist.bio.length - 1 ? 'kick' : 'body'}>{p}</p>)}
     </div>
 
-    <aside class="side" aria-label="Quick facts">
+    <aside class="side" aria-label="Portrait">
       {has(site.portrait) && <img class="portrait" src={site.portrait} alt={`${artist.name}, portrait`} loading="lazy" decoding="async" width="1200" height="1500" />}
-      <dl class="facts">
-        {facts.map((f) => (
-          <div class={has(f.value) ? '' : 'ph'}>
-            <dt>{f.label}</dt>
-            <dd>{has(f.value) ? f.value : <span class="ph-tag">Add in site.ts</span>}</dd>
-          </div>
-        ))}
-      </dl>
 
     </aside>
   </div>
@@ -30,11 +21,7 @@ const facts = artist.facts.filter((f) => has(f.value) || ph);
   .grid { display: grid; gap: 3.5rem; }
   @media (min-width: 900px) { .grid { grid-template-columns: 1.4fr 1fr; gap: 6rem; align-items: start; } }
   .lead { margin: 0 0 1.25rem; }
-  .body { color: var(--muted); max-width: 56ch; margin: 0; }
-  .portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; margin-bottom: 2rem; }
-  .facts { margin: 0; border-top: 1px solid var(--line); }
-  .facts > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .facts > div.ph { padding-left: .75rem; padding-right: .75rem; margin: .25rem 0; border-radius: var(--radius); }
-  dt { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding-top: .2rem; }
-  dd { margin: 0; }
+  .body { color: var(--muted); max-width: 52ch; margin: 0 0 1.25rem; font-size: 1.0625rem; }
+  .kick { margin: 0; font-family: var(--display); font-stretch: 112%; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: var(--accent-2); }
+  .portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
 </style>
