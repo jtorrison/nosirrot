@@ -1,0 +1,34 @@
+---
+/** Every release, newest first: cover, title, year. Each opens album.link (all platforms). */
+import { releases, releaseLink, cover } from '../config/releases';
+---
+<section id="releases" class="section disco" aria-labelledby="rel-h">
+  <div class="wrap">
+    <p class="kicker">Discography</p>
+    <h2 id="rel-h" class="display h2">Releases</h2>
+    <ul class="grid">
+      {releases.map((r, i) => (
+        <li>
+          <a href={releaseLink(r)} target="_blank" rel="noopener" data-track="music_click" data-track-release={r.title} data-track-platform="album_link">
+            <img src={cover(r, 300)} srcset={`${cover(r, 300)} 300w, ${cover(r, 600)} 600w`} sizes="(max-width: 559px) 45vw, (max-width: 959px) 30vw, 220px"
+              alt={`${r.title} cover art`} width="300" height="300" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+            <span class="t">{r.title}</span>
+            <span class="m">{r.appearsOn ? r.appearsOn : r.feat ? `feat. ${r.feat}` : 'Single'} · {r.date.slice(0, 4)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.75rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.25rem 1.25rem; } }
+  a { display: grid; gap: .3rem; text-decoration: none; }
+  img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; background: var(--surface); margin-bottom: .45rem; transition: transform .25s, box-shadow .25s; }
+  a:hover img { transform: translateY(-3px); box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .t { font-family: var(--display); font-stretch: 108%; font-weight: 700; text-transform: uppercase; font-size: .95rem; line-height: 1.15; overflow-wrap: anywhere; }
+  a:hover .t { color: var(--accent); }
+  .m { font-size: .8125rem; color: var(--muted); }
+</style>

@@ -1,14 +1,14 @@
 ---
 import { site, has } from '../config/site';
 const nav = [
-  { href: '#listen', label: 'Listen' },
-  { href: '#watch', label: 'Watch' },
-  { href: '#about', label: 'About' },
+  { href: '/music', label: 'Music' },
+  { href: '/#watch', label: 'Live' },
+  { href: '/#book', label: 'Bookings' },
 ];
 ---
 <header class="hdr" data-hdr>
   <div class="wrap hdr-in">
-    <a href="#top" class="mark" aria-label={`${site.artist.name} home`}>
+    <a href="/" class="mark" aria-label={`${site.artist.name} home`}>
       {has(site.logo.header) ? <img src={site.logo.header} alt={site.artist.name} height="22" /> : site.artist.name}
     </a>
     <nav aria-label="Primary">
@@ -16,7 +16,7 @@ const nav = [
         {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
       </ul>
     </nav>
-    <a href="#book" class="btn btn-primary hdr-cta" data-track="book_cta_click" data-track-location="header">Book</a>
+    <a href="/#book" class="btn btn-primary hdr-cta" data-track="book_cta_click" data-track-location="header">Book</a>
   </div>
 </header>
 

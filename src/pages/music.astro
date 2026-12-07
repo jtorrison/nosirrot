@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Music from '../components/Music.astro';
+import Discography from '../components/Discography.astro';
+import PlatformLinks from '../components/PlatformLinks.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+---
+<Base title={`Music | ${site.artist.name}`} description={`Every ${site.artist.name} release, live DJ sets and mixes. Listen on Spotify, Apple Music, SoundCloud and YouTube.`} preloadHero={false}>
+  <Header />
+  <main id="main" class="mpage">
+    <div class="wrap top">
+      <p class="kicker">{site.artist.role}</p>
+      <h1 class="display">Music</h1>
+      <PlatformLinks where="music_page" />
+    </div>
+    <Music />
+    <Discography />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .mpage { padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 5rem)); }
+  .top { text-align: center; padding-bottom: 2rem; }
+  .top h1 { font-size: clamp(3rem, 12vw, 7rem); margin: 0 0 1rem; }
+  .top :global(.kicker) { justify-content: center; }
+</style>

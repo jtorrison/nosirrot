@@ -1,5 +1,6 @@
 ---
 import { site, has, ph } from '../config/site';
+import PlatformLinks from './PlatformLinks.astro';
 const { hero, artist } = site;
 const hasVideo = [hero.mobile.mp4, hero.mobile.webm, hero.desktop.mp4, hero.desktop.webm].some(has);
 const sources = JSON.stringify({ mobile: hero.mobile, desktop: hero.desktop });
@@ -31,10 +32,11 @@ const sources = JSON.stringify({ mobile: hero.mobile, desktop: hero.desktop });
     <p class="tagline">{artist.tagline}</p>
     <div class="ctas">
       <a href="#book" class="btn btn-primary" data-track="book_cta_click" data-track-location="hero">
-        Book {artist.name} <span class="arrow" aria-hidden="true">→</span>
+        Bookings <span class="arrow" aria-hidden="true">→</span>
       </a>
-      <a href="#listen" class="btn btn-ghost">Listen</a>
+      <a href="/music" class="btn btn-ghost" data-track="music_click" data-track-platform="music_page">Music</a>
     </div>
+    <div class="plat"><PlatformLinks where="hero" /></div>
   </div>
 
   {hasVideo && (
@@ -74,7 +76,9 @@ const sources = JSON.stringify({ mobile: hero.mobile, desktop: hero.desktop });
       repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
   }
 
-  .content { position: relative; }
+  .content { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .content :global(.kicker) { justify-content: center; }
+  .plat { margin-top: 1.75rem; }
   .wordmark {
     /* Sized to fill the content width exactly (ratio tuned for 8 chars at 118% width). */
     font-size: min(calc((100vw - 2 * var(--pad)) / 6.5), calc((var(--max) - 2 * var(--pad)) / 6.5));
@@ -83,12 +87,12 @@ const sources = JSON.stringify({ mobile: hero.mobile, desktop: hero.desktop });
     margin-left: -.04em;
   }
   .logo { margin: 0; }
-  .logo img { width: min(100%, 820px); height: auto; filter: drop-shadow(0 2px 24px rgba(0,0,0,.5)); }
+  .logo img { display: block; margin: 0 auto; width: min(100%, 900px); height: auto; filter: drop-shadow(0 2px 24px rgba(0,0,0,.5)); }
   .tagline {
     font-family: var(--display); font-stretch: 100%; font-weight: 400;
     font-size: clamp(1.15rem, 3.4vw, 1.75rem); color: var(--tagline); margin: 1.25rem 0 2rem;
   }
-  .ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; width: 100%; max-width: 420px; }
   .ctas .btn { flex: 1 1 auto; }
   @media (min-width: 560px) { .ctas .btn { flex: 0 0 auto; } }
 

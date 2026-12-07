@@ -1,10 +1,12 @@
 ---
 import { site, has } from '../config/site';
+import PlatformLinks from './PlatformLinks.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
   <div class="wrap inner">
     <a class="mark" href="#top" aria-label={`${site.artist.name}, back to top`}>{has(site.logo.header) ? <img src={site.logo.header} alt={site.artist.name} height="26" loading="lazy" decoding="async" /> : site.artist.name}</a>
+    <div class="fpl"><PlatformLinks where="footer" /></div>
     <p class="small muted">© {year} {site.artist.name}. {site.artist.base}.</p>
     <a class="small" href={`mailto:${site.contact.bookingEmail}`} data-booking-email data-location="footer">{site.contact.bookingEmail}</a>
   </div>
@@ -23,6 +25,10 @@ const year = new Date().getFullYear();
   .mark img { height: 26px; width: auto; display: block; }
   @media (min-width: 760px) { .mark { flex-basis: auto; } }
   .inner p { margin: 0; }
+  .fpl :global(.pl) { justify-content: flex-start; }
+  .fpl { flex-basis: 100%; order: 3; }
+  .inner > p { order: 4; }
+  .inner > a:last-child { order: 2; }
   .inner a { display: inline-block; padding: .6rem 0; }
   .sticky {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
