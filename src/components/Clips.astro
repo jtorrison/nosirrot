@@ -21,10 +21,6 @@ const thumb = (c: Clip) =>
             {thumb(c) && <img src={thumb(c)} alt="" loading="lazy" decoding="async" width="360" height="640" />}
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
           </button>
-          <figcaption>
-            <span class="t">{c.title}</span>
-            {has(c.context) && <span class="c">{c.context}</span>}
-          </figcaption>
         </figure>
       ) : (
         <figure class="clip">

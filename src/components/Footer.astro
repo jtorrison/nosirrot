@@ -1,10 +1,10 @@
 ---
-import { site } from '../config/site';
+import { site, has } from '../config/site';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
   <div class="wrap inner">
-    <p class="mark display">{site.artist.name}</p>
+    <a class="mark" href="#top" aria-label={`${site.artist.name}, back to top`}>{has(site.logo.header) ? <img src={site.logo.header} alt={site.artist.name} height="26" loading="lazy" decoding="async" /> : site.artist.name}</a>
     <p class="small muted">© {year} {site.artist.name}. {site.artist.base}.</p>
     <a class="small" href={`mailto:${site.contact.bookingEmail}`} data-booking-email data-location="footer">{site.contact.bookingEmail}</a>
   </div>
@@ -19,7 +19,8 @@ const year = new Date().getFullYear();
   .ftr { border-top: 1px solid var(--line); padding: 3rem 0 calc(6rem + env(safe-area-inset-bottom)); }
   @media (min-width: 760px) { .ftr { padding-bottom: 3rem; } }
   .inner { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: baseline; justify-content: space-between; }
-  .mark { font-size: 1.25rem; flex-basis: 100%; }
+  .mark { flex-basis: 100%; display: inline-flex !important; align-items: center; padding: 0 !important; }
+  .mark img { height: 26px; width: auto; display: block; }
   @media (min-width: 760px) { .mark { flex-basis: auto; } }
   .inner p { margin: 0; }
   .inner a { display: inline-block; padding: .6rem 0; }

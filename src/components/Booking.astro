@@ -18,7 +18,19 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
     <div>
       <p class="kicker">Booking</p>
       <h2 class="display h2">Want to book<br />{artist.name}?</h2>
-      <p class="intro">Let's make it happen.</p>
+      {form ? (
+        <div class="lead">
+          <p class="intro">Email management to start the conversation, or send the form.</p>
+          <a class="addr" href={mailto} data-booking-email data-location="booking_address">{c.bookingEmail}</a>
+          <div class="altrow">
+            <a class="btn btn-primary sm" href={mailto} data-booking-email data-location="booking_button">Email to book <span class="arrow" aria-hidden="true">→</span></a>
+            <button class="btn btn-ghost sm" type="button" data-copy={c.bookingEmail}>Copy email</button>
+          </div>
+          <p class="who">{c.bookingName} · {c.bookingCompany}</p>
+        </div>
+      ) : (
+        <p class="intro">Let's make it happen.</p>
+      )}
     </div>
 
     {form ? (
@@ -58,14 +70,6 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
         <p class="muted" data-done-msg>Thanks. We'll reply by email soon.</p>
       </div>
 
-      <div class="alt">
-        <p class="label">Prefer email?</p>
-        <div class="altrow">
-          <a href={mailto} data-booking-email data-location="booking_address">{c.bookingEmail}</a>
-          <button class="btn btn-ghost sm" type="button" data-copy={c.bookingEmail}>Copy email</button>
-        </div>
-        <p class="who">{c.bookingName} · {c.bookingCompany}</p>
-      </div>
     </div>
     ) : (
     <div class="box">
@@ -139,11 +143,13 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
   .err { margin: 0; color: #ff9a9a; }
   .err a { color: inherit; }
   .done .addr { margin: .25rem 0 .5rem; }
-  .alt { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .lead { margin-top: 1.5rem; }
+  .lead .intro { margin: 0 0 1.25rem; }
+  .lead .addr { margin-bottom: 1rem; font-size: clamp(1.05rem, 4.6vw, 1.4rem); font-stretch: 100%; }
+  .lead .who { margin: .75rem 0 0; }
   .altrow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
   .altrow a { overflow-wrap: anywhere; }
   .btn.sm { min-height: 40px; padding: 0 .9rem; font-size: .8125rem; }
-  .alt .who { margin: .5rem 0 0; }
 </style>
 
 <script>

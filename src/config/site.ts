@@ -193,7 +193,7 @@ export const site = {
   localEvents: {
     name: 'Denver Event DJ',
     url: 'https://denvereventdj.com',
-    blurb: 'Looking for a DJ for a wedding or private event? I also run Denver Event DJ, offering weddings, corporate events, and private party DJ services throughout Colorado.',
+    blurb: 'Looking for a DJ for a wedding, birthday or private event? That’s Denver Event DJ, my events company. This site is for clubs, concert venues, festivals and tours.',
   },
 
   /**
