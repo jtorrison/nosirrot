@@ -26,7 +26,6 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
             <a class="btn btn-primary sm" href={mailto} data-booking-email data-location="booking_button">Email to book <span class="arrow" aria-hidden="true">→</span></a>
             <button class="btn btn-ghost sm" type="button" data-copy={c.bookingEmail}>Copy email</button>
           </div>
-          <p class="who">{c.bookingName} · {c.bookingCompany}</p>
         </div>
       ) : (
         <p class="intro">Let's make it happen.</p>
@@ -143,7 +142,7 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
   .err { margin: 0; color: #ff9a9a; }
   .err a { color: inherit; }
   .done .addr { margin: .25rem 0 .5rem; }
-  .lead { margin-top: 1.5rem; }
+  .lead { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
   .lead .intro { margin: 0 0 1.25rem; }
   .lead .addr { margin-bottom: 1rem; font-size: clamp(1.05rem, 4.6vw, 1.4rem); font-stretch: 100%; }
   .lead .who { margin: .75rem 0 0; }

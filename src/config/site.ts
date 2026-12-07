@@ -118,6 +118,14 @@ export const site = {
     { title: 'Aspen', context: 'Opening for Cedric Gervais, January 2026', type: 'file', id: '', src: '/media/clip-aspen-2.mp4', poster: '/media/clip-aspen-2-poster.jpg' },
   ] as Clip[],
 
+  /** LIVE collage: short silent loops (6 s, 480p) cut from the performance clips. */
+  live: [
+    { src: '/media/live-ny.mp4', poster: '/media/live-ny-poster.jpg', alt: 'NOSIRROT DJing in New York' },
+    { src: '/media/live-aspen-1.mp4', poster: '/media/live-aspen-1-poster.jpg', alt: 'NOSIRROT DJing in Aspen' },
+    { src: '/media/loop-aspen.mp4', poster: '/media/loop-aspen-poster.jpg', alt: 'Hands up behind the decks in Aspen' },
+    { src: '/media/live-aspen-2.mp4', poster: '/media/live-aspen-2-poster.jpg', alt: 'NOSIRROT at the decks in Aspen' },
+  ],
+
   music: {
     soundcloud: 'https://soundcloud.com/nosirrot',
     spotify: 'https://open.spotify.com/artist/0yLWpIq0YZ3AjCQhjTNyEx',
