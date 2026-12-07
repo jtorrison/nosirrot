@@ -27,10 +27,10 @@ export const site = {
   palette: 'sunset' as 'current' | 'refined' | 'afterhours' | 'pink' | 'sunset',
 
   /** Flip to false before launch to hide every unfilled slot. */
-  showPlaceholders: true,
+  showPlaceholders: false,
 
   /** Production URL, no trailing slash. Used for canonical + social cards. */
-  domain: 'https://www.YOUR-DOMAIN.com',
+  domain: 'https://www.nosirrot.com',
 
   artist: {
     name: 'NOSIRROT',
@@ -62,16 +62,11 @@ export const site = {
 
   contact: {
     /** Booking goes straight to email. No form. */
-    /**
-     * NOT CONFIRMED. Two candidates have come up: jake@wdbrecords.com and
-     * jake@dubdbmanagement.com. Set the right one, then flip
-     * bookingEmailConfirmed to true. The production build (GitHub Actions)
-     * refuses to deploy until this is confirmed.
-     */
-    bookingEmail: 'jake@wdbrecords.com',
-    bookingEmailConfirmed: false,
+    /** Confirmed by NOSIRROT on 7 Dec 2026. */
+    bookingEmail: 'jake@dubdbmanagement.com',
+    bookingEmailConfirmed: true,
     bookingName: 'Jake',
-    bookingCompany: 'WDB Records / WDB Bookings',
+    bookingCompany: 'DUBDB Management',
     management: {
       name: '', // optional, e.g. a separate manager
       email: '',
@@ -118,9 +113,9 @@ export const site = {
    * `context` should be factual: e.g. 'Live set · [Venue], Denver · 2026'.
    */
   clips: [
-    { title: 'Aspen', context: 'Opening for Cedric Gervais', type: 'file', id: '', src: '/media/clip-aspen-1.mp4', poster: '/media/clip-aspen-1-poster.jpg' },
+    { title: 'Aspen', context: 'Opening for Cedric Gervais, January 2026', type: 'file', id: '', src: '/media/clip-aspen-1.mp4', poster: '/media/clip-aspen-1-poster.jpg' },
     { title: 'New York', context: 'Live, February 2026', type: 'file', id: '', src: '/media/clip-ny.mp4', poster: '/media/clip-ny-poster.jpg' },
-    { title: 'Aspen', context: 'Opening for Cedric Gervais', type: 'file', id: '', src: '/media/clip-aspen-2.mp4', poster: '/media/clip-aspen-2-poster.jpg' },
+    { title: 'Aspen', context: 'Opening for Cedric Gervais, January 2026', type: 'file', id: '', src: '/media/clip-aspen-2.mp4', poster: '/media/clip-aspen-2-poster.jpg' },
   ] as Clip[],
 
   music: {

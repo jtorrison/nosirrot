@@ -62,14 +62,14 @@ How video loading works:
 
 ## 3. Booking (email, no form)
 
-Booking is one email to `contact.bookingEmail` (currently jake@wdbrecords.com).
+Booking is one email to `contact.bookingEmail` (jake@dubdbmanagement.com, confirmed).
 - **Email to book** opens a draft with the subject and a short checklist already filled in (`booking.include`, `booking.subject`).
 - **Copy email** copies the address, for people whose email links don't open an app.
 - A click on any booking email link is the conversion event `booking_email_click`. It measures a click on an email link, not a sent email or a confirmed booking.
 
 ## 4. Mike Majlak referral (code BIGMIKE)
 
-- **Share link:** `https://YOUR-DOMAIN.com/bigmike`. It opens the site at the referral section, tagged `utm_campaign=bigmike`.
+- **Share link:** `https://www.nosirrot.com/bigmike`. It opens the site at the referral section, tagged `utm_campaign=bigmike`.
 - **Book with BIGMIKE** opens the booking email with "code BIGMIKE" in the subject and first line.
 - Terms are one line in `referral.terms`.
 
