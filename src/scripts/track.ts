@@ -39,6 +39,18 @@ export function trackBookingEmailClick(params: Params) {
   }
 }
 
+/**
+ * Primary conversion when the booking form is on: Formspree accepted the
+ * inquiry. Also fires the Google Ads conversion if configured.
+ */
+export function trackBookingInquiry(params: Params) {
+  track('booking_inquiry', params);
+  const cfg = window.__NOS_CFG;
+  if (cfg?.adsId && cfg.adsLeadLabel) {
+    window.gtag?.('event', 'conversion', { send_to: `${cfg.adsId}/${cfg.adsLeadLabel}` });
+  }
+}
+
 /** Declarative tracking: <a data-track="music_click" data-track-platform="spotify"> */
 export function bindDeclarativeTracking() {
   document.addEventListener(

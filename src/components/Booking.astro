@@ -1,6 +1,11 @@
 ---
-/** Email-first booking: no form. One clear address, a short checklist, a pre-filled draft. */
+/**
+ * Booking. With booking.formspreeId set: a short inquiry form (primary) plus
+ * the management email and a Copy button for people who'd rather write.
+ * Without it: email-first box (address, pre-filled draft, checklist).
+ */
 import { site, has } from '../config/site';
+const form = has(site.booking.formspreeId);
 const { booking: b, contact: c, artist, referral: r } = site;
 const mgmt = c.management;
 const body = `Hi ${c.bookingName},\n\nI'd like to book ${artist.name}.\n\n${b.include.map((x) => `${x}: `).join('\n')}\n\nThanks,\n`;
@@ -9,13 +14,60 @@ const refBody = `Hi ${c.bookingName},\n\n${r.partner} sent me. Code: ${r.code}.\
 const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.subject} (code ${r.code})`)}&body=${encodeURIComponent(refBody)}`;
 ---
 <section id="book" class="section book">
-  <div class="wrap grid">
+  <div class:list={["wrap grid", { "has-form": form }]}>
     <div>
       <p class="kicker">Booking</p>
       <h2 class="display h2">Want to book<br />{artist.name}?</h2>
       <p class="intro">Let's make it happen.</p>
     </div>
 
+    {form ? (
+    <div class="box">
+      <form class="bf" action={`https://formspree.io/f/${b.formspreeId}`} method="POST" data-booking-form novalidate>
+        <input type="hidden" name="_subject" value={b.subject} data-subject />
+        <input type="hidden" name="source" value="" data-source />
+        <input type="hidden" name="landing_page" value="" data-landing />
+        <input type="hidden" name="referrer" value="" data-referrer />
+        <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="row2">
+          <label><span>Name</span><input name="name" autocomplete="name" required /></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+        </div>
+        <div class="row2">
+          <label><span>Event date</span><input name="event_date" type="date" required /></label>
+          <label><span>Type of event</span>
+            <select name="event_type" required>
+              <option value="">Choose…</option>
+              {b.eventTypes.map((t) => <option>{t}</option>)}
+            </select>
+          </label>
+        </div>
+        <label><span>City and venue</span><input name="city_venue" placeholder="e.g. Denver, Larimer Lounge" required /></label>
+        <div class="row2">
+          <label><span>Budget</span><input name="budget" placeholder="e.g. $2,500" required /></label>
+          <label><span>Code <em>(optional)</em></span><input name="code" autocapitalize="characters" data-code /></label>
+        </div>
+        <p class="codeok small" hidden data-code-ok>Code {r.code} applied: {r.terms}</p>
+        <label><span>Anything else <em>(optional)</em></span><textarea name="notes" rows="3" placeholder="Set length, capacity, lineup, links…"></textarea></label>
+        <button type="submit" class="btn btn-primary send"><span data-label>Send inquiry</span> <span class="arrow" aria-hidden="true">→</span></button>
+        <p class="err small" role="alert" hidden data-error></p>
+      </form>
+      <div class="done" hidden data-done tabindex="-1">
+        <p class="label">Received</p>
+        <p class="addr">Inquiry sent.</p>
+        <p class="muted" data-done-msg>Thanks. We'll reply by email soon.</p>
+      </div>
+
+      <div class="alt">
+        <p class="label">Prefer email?</p>
+        <div class="altrow">
+          <a href={mailto} data-booking-email data-location="booking_address">{c.bookingEmail}</a>
+          <button class="btn btn-ghost sm" type="button" data-copy={c.bookingEmail}>Copy email</button>
+        </div>
+        <p class="who">{c.bookingName} · {c.bookingCompany}</p>
+      </div>
+    </div>
+    ) : (
     <div class="box">
       <p class="label">Email management</p>
       <a class="addr" href={mailto} data-booking-email data-location="booking_address">{c.bookingEmail}</a>
@@ -39,12 +91,14 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
         <p class="mgmt small muted">Management: {mgmt.name} {has(mgmt.email) && <a href={`mailto:${mgmt.email}`}>{mgmt.email}</a>}</p>
       )}
     </div>
+    )}
   </div>
 </section>
 
 <style>
   .grid { display: grid; gap: 2.5rem; }
   @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(3rem, 6vw, 6rem); align-items: end; } }
+  @media (min-width: 960px) { .grid.has-form { align-items: start; } .grid.has-form > div:first-child { position: sticky; top: 6rem; } }
   .intro { max-width: 40ch; margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.4rem); }
   .box { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.4rem, 4vw, 2.5rem); }
   .label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 .5rem; }
@@ -65,10 +119,109 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .list li { border: 1px solid var(--line); border-radius: 99px; padding: .4rem .85rem; font-size: .875rem; color: var(--muted); }
   .mgmt { margin: 1.5rem 0 0; }
+
+  .bf { display: grid; gap: 1rem; }
+  .bf label { display: grid; gap: .35rem; min-width: 0; }
+  .bf label > span { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .bf em { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--dim); }
+  .bf input, .bf select, .bf textarea {
+    width: 100%; min-height: 48px; padding: .7rem .85rem; font: inherit; font-size: 16px; color: var(--text);
+    background: var(--bg, #0b0b0c); border: 1px solid var(--line); border-radius: var(--radius); color-scheme: dark;
+  }
+  .bf textarea { min-height: 96px; resize: vertical; }
+  .bf input:focus, .bf select:focus, .bf textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .bf [aria-invalid="true"] { border-color: #ff8a8a; }
+  .row2 { display: grid; gap: 1rem; }
+  @media (min-width: 560px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .codeok { margin: -.25rem 0 0; color: var(--accent); }
+  .send { width: 100%; margin-top: .25rem; }
+  .err { margin: 0; color: #ff9a9a; }
+  .err a { color: inherit; }
+  .done .addr { margin: .25rem 0 .5rem; }
+  .alt { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .altrow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+  .altrow a { overflow-wrap: anywhere; }
+  .btn.sm { min-height: 40px; padding: 0 .9rem; font-size: .8125rem; }
+  .alt .who { margin: .5rem 0 0; }
 </style>
 
 <script>
-  import { track } from '../scripts/track';
+  import { track, trackBookingInquiry } from '../scripts/track';
+  import { site } from '../config/site';
+
+  const form = document.querySelector<HTMLFormElement>('[data-booking-form]');
+  if (form) {
+    const R = site.referral;
+    const code = form.querySelector<HTMLInputElement>('[data-code]')!;
+    const ok = form.querySelector<HTMLElement>('[data-code-ok]')!;
+    const subj = form.querySelector<HTMLInputElement>('[data-subject]')!;
+    const params = new URLSearchParams(location.search);
+    const source = [params.get('utm_source'), params.get('utm_medium'), params.get('utm_campaign')].filter(Boolean).join(' / ');
+    // Remember the landing context for the visit (the form is further down the page).
+    try {
+      if (source) sessionStorage.setItem('nos_src', source);
+      if (!sessionStorage.getItem('nos_land')) sessionStorage.setItem('nos_land', location.pathname + location.search);
+      if (!sessionStorage.getItem('nos_ref')) sessionStorage.setItem('nos_ref', document.referrer || '(direct)');
+    } catch {}
+    const get = (k: string, d = '') => { try { return sessionStorage.getItem(k) || d; } catch { return d; } };
+    form.querySelector<HTMLInputElement>('[data-source]')!.value = get('nos_src', source || '(none)');
+    form.querySelector<HTMLInputElement>('[data-landing]')!.value = get('nos_land', location.pathname);
+    form.querySelector<HTMLInputElement>('[data-referrer]')!.value = get('nos_ref', document.referrer || '(direct)');
+
+    const sync = () => {
+      const valid = code.value.trim().toUpperCase() === R.code;
+      ok.hidden = !valid;
+      subj.value = valid ? `${site.booking.subject} (code ${R.code})` : site.booking.subject;
+      return valid;
+    };
+    const apply = () => { code.value = R.code; sync(); };
+    code.addEventListener('input', sync);
+    if (/bigmike/i.test(get('nos_src', source)) || params.get('ref')?.toUpperCase() === R.code) apply();
+    document.querySelectorAll<HTMLElement>('[data-apply-code]').forEach((a) =>
+      a.addEventListener('click', () => { apply(); setTimeout(() => form.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true }), 700); })
+    );
+
+    const errEl = form.querySelector<HTMLElement>('[data-error]')!;
+    form.addEventListener('input', (e) => {
+      const f = e.target as HTMLInputElement;
+      if (f.getAttribute('aria-invalid') && f.checkValidity()) f.removeAttribute('aria-invalid');
+      if (!form.querySelector('[aria-invalid]')) errEl.hidden = true;
+    });
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = btn.querySelector<HTMLElement>('[data-label]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.hidden = true;
+      const bad = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]')].filter((f) => !f.checkValidity());
+      form.querySelectorAll('[aria-invalid]').forEach((f) => f.removeAttribute('aria-invalid'));
+      if (bad.length) {
+        bad.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+        errEl.textContent = 'Please fill in the highlighted fields.';
+        errEl.hidden = false; bad[0].focus(); return;
+      }
+      const valid = sync();
+      btn.disabled = true; label.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        trackBookingInquiry({ referral: valid ? R.code : 'none', source: form.querySelector<HTMLInputElement>('[data-source]')!.value, event_type: (form.elements.namedItem('event_type') as HTMLSelectElement).value });
+        const done = document.querySelector<HTMLElement>('[data-done]')!;
+        const name = String(new FormData(form).get('name') || '').split(' ')[0];
+        done.querySelector<HTMLElement>('[data-done-msg]')!.textContent = valid
+          ? `Thanks, ${name}. Your ${R.code} code is noted: ${R.percent}% off the quoted artist fee, confirmed in writing with your quote.`
+          : `Thanks, ${name}. We'll reply to you by email soon.`;
+        form.hidden = true; done.hidden = false; done.focus();
+      } catch (err) {
+        track('booking_form_error', { reason: String(err) });
+        errEl.textContent = '';
+        errEl.append('Something went wrong sending that. Please email ');
+        errEl.append(Object.assign(document.createElement('a'), { href: `mailto:${site.contact.bookingEmail}`, textContent: site.contact.bookingEmail }), ' directly.');
+        errEl.hidden = false;
+        btn.disabled = false; label.textContent = 'Send inquiry';
+      }
+    });
+  }
   // Booking email clicks are tracked site-wide via [data-booking-email] (scripts/track.ts).
 
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) =>

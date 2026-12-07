@@ -167,6 +167,14 @@ export const site = {
   },
 
   booking: {
+    /**
+     * Booking form, delivered by Formspree (https://formspree.io/f/<ID>).
+     * Paste only the ID, e.g. 'xyzabcd'. Empty = no form; email-only booking box.
+     * Inquiries go to the Formspree account's inbox (joshtorrison@gmail.com).
+     * Conversion event on a SUCCESSFUL submission: booking_inquiry.
+     */
+    formspreeId: '',
+    eventTypes: ['Club / nightlife', 'Festival', 'Private party', 'Brand / corporate event', 'Destination / international', 'Other'],
     /** What a booker should put in the email. Shown as a short checklist and pre-filled in the draft. */
     include: ['Date', 'City and venue', 'Type of event', 'Set length', 'Budget'],
     subject: 'Booking inquiry: NOSIRROT',
@@ -196,7 +204,7 @@ export const site = {
    * music_play, social_click, local_events_click, outbound_click.
    */
   analytics: {
-    ga4Id: '', // 'G-XXXXXXXXXX'. Use a NEW web stream for nosirrot, not Denver Event DJ's, so leads stay separate.
+    ga4Id: 'G-600Y72Z59Q', // NOSIRROT web stream (www.nosirrot.com), created 7 Dec 2026. Separate from Denver Event DJ.
     googleAds: { id: '', leadLabel: '' }, // 'AW-XXXXXXXXX', conversion label
     metaPixelId: '',
     plausibleDomain: '', // 'your-domain.com' (cookieless alternative)

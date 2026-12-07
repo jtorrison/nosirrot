@@ -1,6 +1,7 @@
 ---
 /** Mike Majlak referral (code BIGMIKE): one button that opens a booking email with the code in the subject. */
-import { site } from '../config/site';
+import { site, has } from '../config/site';
+const form = has(site.booking.formspreeId);
 const { referral: r, contact: c, booking: b, artist } = site;
 const subject = `${b.subject} (code ${r.code})`;
 const body = `Hi ${c.bookingName},\n\n${r.partner} sent me. Code: ${r.code}.\nI'd like to book ${artist.name}.\n\n${b.include.map((x) => `${x}: `).join('\n')}\n\nThanks,\n`;
@@ -11,12 +12,18 @@ const mailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(subject)}&
     <div>
       <p class="kicker">Referral</p>
       <h2 id="ref-h" class="display">Sent by {r.partner}?</h2>
-      <p class="sub">Put <strong class="code">{r.code}</strong> in your booking email and get <strong>{r.percent}% off</strong>.</p>
+      <p class="sub">Use code <strong class="code">{r.code}</strong> when you book and get <strong>{r.percent}% off</strong>.</p>
       <p class="terms small">{r.terms}</p>
     </div>
-    <a href={mailto} class="btn btn-primary" data-booking-email data-location="referral_section" data-referral={r.code}>
-      Book with {r.code} <span class="arrow" aria-hidden="true">→</span>
-    </a>
+    {form ? (
+      <a href="#book" class="btn btn-primary" data-apply-code data-track="book_cta_click" data-track-location="referral_section" data-track-referral={r.code}>
+        Book with {r.code} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    ) : (
+      <a href={mailto} class="btn btn-primary" data-booking-email data-location="referral_section" data-referral={r.code}>
+        Book with {r.code} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    )}
   </div>
 </section>
 
