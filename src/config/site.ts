@@ -173,8 +173,8 @@ export const site = {
      * Inquiries go to the Formspree account's inbox (joshtorrison@gmail.com).
      * Conversion event on a SUCCESSFUL submission: booking_inquiry.
      */
-    formspreeId: '',
-    eventTypes: ['Club / nightlife', 'Festival', 'Private party', 'Brand / corporate event', 'Destination / international', 'Other'],
+    formspreeId: 'xljndbkk', // NOSIRROT booking form → joshtorrison@gmail.com
+    eventTypes: ['Club night', 'Concert / live venue', 'Festival', 'Tour / opening slot', 'Private or brand event', 'Other'],
     /** What a booker should put in the email. Shown as a short checklist and pre-filled in the draft. */
     include: ['Date', 'City and venue', 'Type of event', 'Set length', 'Budget'],
     subject: 'Booking inquiry: NOSIRROT',

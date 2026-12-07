@@ -34,7 +34,7 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
           <label><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
         </div>
         <div class="row2">
-          <label><span>Event date</span><input name="event_date" type="date" required /></label>
+          <label><span>Date <em>(if set)</em></span><input name="event_date" type="date" /></label>
           <label><span>Type of event</span>
             <select name="event_type" required>
               <option value="">Choose…</option>
@@ -42,13 +42,13 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
             </select>
           </label>
         </div>
-        <label><span>City and venue</span><input name="city_venue" placeholder="e.g. Denver, Larimer Lounge" required /></label>
+        <label><span>Venue and city</span><input name="venue_city" placeholder="e.g. Club name, Las Vegas" required /></label>
         <div class="row2">
-          <label><span>Budget</span><input name="budget" placeholder="e.g. $2,500" required /></label>
+          <label><span>Offer / budget <em>(optional)</em></span><input name="budget" placeholder="e.g. $2,500" /></label>
           <label><span>Code <em>(optional)</em></span><input name="code" autocapitalize="characters" data-code /></label>
         </div>
         <p class="codeok small" hidden data-code-ok>Code {r.code} applied: {r.terms}</p>
-        <label><span>Anything else <em>(optional)</em></span><textarea name="notes" rows="3" placeholder="Set length, capacity, lineup, links…"></textarea></label>
+        <label><span>Anything else <em>(optional)</em></span><textarea name="notes" rows="3" placeholder="Set time and length, capacity, lineup, links…"></textarea></label>
         <button type="submit" class="btn btn-primary send"><span data-label>Send inquiry</span> <span class="arrow" aria-hidden="true">→</span></button>
         <p class="err small" role="alert" hidden data-error></p>
       </form>

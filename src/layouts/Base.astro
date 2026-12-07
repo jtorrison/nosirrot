@@ -6,7 +6,7 @@ import { site, has } from '../config/site';
 interface Props { title?: string; description?: string; noindex?: boolean; preloadHero?: boolean; }
 const {
   title = `${site.artist.name} | Denver House DJ & Producer | Booking`,
-  description = `${site.artist.name} is a Denver-based house DJ and producer, behind the decks since 16. Live sets from Ibiza, New York and Aspen. Hear the mixes, watch the sets, and email management to book.`,
+  description = `${site.artist.name} is a Denver-based house DJ and producer, behind the decks since 16. Live sets from Ibiza, New York and Aspen. Hear the mixes, watch the sets, and send a booking inquiry for clubs, venues, festivals and tours.`,
   noindex = false,
   preloadHero = true,
 } = Astro.props;
@@ -17,7 +17,7 @@ const ogImage = new URL('/og.jpg', site.domain).href;
 const sameAs = [
   site.music.soundcloud, site.music.spotify, site.music.appleMusic, site.music.youtube,
   ...site.socials.map((s) => s.url),
-].filter(has);
+].filter(has).filter((u, i, a) => a.indexOf(u) === i);
 
 const jsonLd = {
   '@context': 'https://schema.org',
