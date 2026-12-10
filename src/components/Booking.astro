@@ -74,7 +74,6 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
     <div class="box">
       <p class="label">Email management</p>
       <a class="addr" href={mailto} data-booking-email data-location="booking_address">{c.bookingEmail}</a>
-      <p class="who">{c.bookingName} · {c.bookingCompany}</p>
 
       <div class="actions">
         <a class="btn btn-primary" href={mailto} data-booking-email data-location="booking_button">
@@ -86,9 +85,6 @@ const refMailto = `mailto:${c.bookingEmail}?subject=${encodeURIComponent(`${b.su
       <a class="refl" href={refMailto} data-booking-email data-location="booking_referral" data-referral={r.code}>
         Sent by {r.partner}? <strong>Email with code {r.code}</strong> for {r.percent}% off →
       </a>
-
-      <p class="label inc">Helpful to include</p>
-      <ul class="list">{b.include.map((x) => <li>{x}</li>)}</ul>
 
       {(has(mgmt.name) || has(mgmt.email)) && (
         <p class="mgmt small muted">Management: {mgmt.name} {has(mgmt.email) && <a href={`mailto:${mgmt.email}`}>{mgmt.email}</a>}</p>
