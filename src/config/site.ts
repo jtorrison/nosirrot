@@ -170,8 +170,8 @@ export const site = {
       'Mike’s become a good friend and was cool enough to record this video for me. You can tell how nervous I am, but I’ll take a good endorsement any day.',
     ],
     quote: '', // only Mike's exact, verified words
-    video: '/media/bigmike.mp4',
-    poster: '/media/bigmike-poster.webp',
+    video: '/media/bigmike-final3.mp4', // FINAL3 edit, 0:54
+    poster: '/media/bigmike-final3-poster.webp', // 0:44 frame, unedited colour
   },
 
   booking: {
